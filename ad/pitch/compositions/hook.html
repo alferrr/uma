@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, var(--mint) 75%); }
+    #h-cam { position: absolute; left: 960px; top: 640px; width: 0; height: 0; }
+    #h-grid { position: absolute; left: -550px; top: -275px; width: 1100px; height: 550px;
+      display: grid; grid-template-columns: repeat(4, 260px); grid-auto-rows: 170px; gap: 20px; }
+    .h-tile { position: relative; border-radius: 12px;
+      background: repeating-linear-gradient(90deg, #2a9a3e 0 10px, #23893a 10px 20px); }
+    .h-dry { position: absolute; inset: 0; opacity: 0; border-radius: inherit;
+      background: repeating-linear-gradient(90deg, #d4c25a 0 10px, #c3b04a 10px 20px); }
+    #h-ring { position: absolute; inset: -8px; border: 5px solid var(--orange); border-radius: 18px; opacity: 0; }
+    .h-line { position: absolute; left: 0; right: 0; top: 130px; text-align: center;
+      font-size: 72px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    #h-wash { position: absolute; inset: 0; background: var(--mint); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="h-cam">
+      <div id="h-grid" data-layout-allow-overflow>
+        <div class="h-tile"></div><div class="h-tile"></div><div class="h-tile"></div><div class="h-tile"></div>
+        <div class="h-tile"></div><div class="h-tile"></div>
+        <div class="h-tile" id="h-target"><div class="h-dry" id="h-dry"></div><div id="h-ring"></div></div>
+        <div class="h-tile"></div>
+        <div class="h-tile"></div><div class="h-tile"></div><div class="h-tile"></div><div class="h-tile"></div>
+      </div>
+    </div>
+    <div id="h-l1" class="h-line">Grower A tends a big plot with <span data-c="#16923F">few hands.</span></div>
+    <div id="h-l2" class="h-line">One zone is <span data-c="#F7931E">drying out.</span> No one knows yet.</div>
+    <div id="h-wash"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const l1 = document.querySelector("#h-l1"), l2 = document.querySelector("#h-l2");
+      UMA.split(l1); UMA.split(l2);
+      gsap.set([l1, l2].flatMap((l) => [...l.querySelectorAll(".w")]), { opacity: 0 });
+
+      // The field: tiles bloom out from the centre, then a slow push (the world moves, the type stays still).
+      tl.fromTo(".h-tile", { opacity: 1, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out",
+        stagger: { each: 0.05, from: "center", grid: [3, 4] } }, 0);
+      tl.fromTo("#h-cam", { scale: 0.96 }, { scale: 1.06, duration: 10.7, ease: "none" }, 0.2);
+
+      UMA.pop(tl, l1, 0.8);
+      UMA.out(tl, l1, 5.4);
+
+      // One zone dries, unnoticed.
+      tl.fromTo("#h-dry", { opacity: 0 }, { opacity: 1, duration: 2.6, ease: "power1.inOut" }, 6.0);
+      UMA.pop(tl, l2, 6.1);
+      tl.fromTo("#h-ring", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 8.9);
+      UMA.out(tl, l2, 10.9);
+
+      // Exit: the dry zone becomes the world, then washes to mint for the POV.
+      tl.to("#h-cam", { scale: 9, x: -140 * 9, y: 0, duration: 0.9, ease: "power2.in" }, 10.95);
+      tl.to("#h-wash", { opacity: 1, duration: 0.3, ease: "power2.in" }, 11.6);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

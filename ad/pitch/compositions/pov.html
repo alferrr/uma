@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--mint); }
+    #p-kick { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+    #p-pill { display: inline-block; padding: 14px 34px; border: 3px solid var(--green); border-radius: 999px;
+      color: var(--green); font-size: 34px; font-weight: 500; letter-spacing: 0.01em; }
+    #p-dots { position: absolute; left: 0; right: 0; top: 290px; display: flex; justify-content: center; gap: 14px; }
+    .p-dot { width: 56px; height: 8px; border-radius: 8px; background: #cfe6d6; overflow: hidden; }
+    .p-fill { width: 100%; height: 100%; background: var(--green); transform-origin: 0 50%; transform: scaleX(0); }
+    .p-part { position: absolute; left: 160px; right: 160px; top: 400px; text-align: center; }
+    .p-label { font-size: 30px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 26px; }
+    .p-text { font-size: 66px; line-height: 1.22; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    #p-white { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="pov" data-width="1920" data-height="1080"
+    data-composition-variables='[
+      {"id":"pov_user","type":"string","label":"POV: the user","default":"[Grower A, a small grower in Barangay Yati with a big plot and few hands,]"},
+      {"id":"pov_need","type":"string","label":"POV: the need","default":"[needs to know which zones need a visit today,]"},
+      {"id":"pov_insight","type":"string","label":"POV: the insight","default":"[because plants dry out unnoticed when no one records the last check.]"}
+    ]'>
+    <div id="p-kick"><div id="p-pill">Our point of view</div></div>
+    <div id="p-dots">
+      <div class="p-dot"><div class="p-fill" id="p-f1"></div></div>
+      <div class="p-dot"><div class="p-fill" id="p-f2"></div></div>
+      <div class="p-dot"><div class="p-fill" id="p-f3"></div></div>
+    </div>
+    <div class="p-part" id="p-1"><div class="p-label">The user</div><div class="p-text" id="p-t1"></div></div>
+    <div class="p-part" id="p-2"><div class="p-label">Needs</div><div class="p-text" id="p-t2"></div></div>
+    <div class="p-part" id="p-3"><div class="p-label">Because</div><div class="p-text" id="p-t3"></div></div>
+    <div id="p-white"></div>
+  </div>
+  <script>
+    (() => {
+      const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const texts = [v.pov_user, v.pov_need, v.pov_insight];
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#p-pill", { opacity: 0, scale: 0.8, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.fromTo(".p-dot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 0.3);
+
+      // User, need, insight: one line at a time, each held about 5 s for the voice.
+      const slots = [[0.9, 5.9], [6.4, 11.4], [11.9, 17.1]];
+      slots.forEach(([a, b], i) => {
+        const part = document.querySelector("#p-" + (i + 1));
+        const text = document.querySelector("#p-t" + (i + 1));
+        text.textContent = texts[i] || "";
+        UMA.split(text);
+        const label = part.querySelector(".p-label");
+        tl.fromTo(label, { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, a);
+        tl.fromTo("#p-f" + (i + 1), { scaleX: 0 }, { scaleX: 1, duration: b - a, ease: "none" }, a);
+        UMA.pop(tl, text, a + 0.15, { stagger: 0.07 });
+        UMA.out(tl, text, b - 0.35, { stagger: 0.02 });
+        tl.to(label, { opacity: 0, x: -30, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, b - 0.3);
+      });
+
+      // Exit: whip the kicker left and flood to white for the routine.
+      tl.to(["#p-kick", "#p-dots"], { x: -700, opacity: 0, filter: "blur(14px)", duration: 0.35, ease: "power3.in" }, 17.25);
+      tl.to("#p-white", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 17.5);
+
+      window.__timelines["pov"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+    #r-kick { position: absolute; left: 0; right: 0; top: 130px; text-align: center;
+      font-size: 72px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    #r-sun { position: absolute; left: 60px; top: 120px; width: 900px; height: 700px; opacity: 0;
+      background: radial-gradient(closest-side, rgba(247,147,30,0.34), rgba(247,147,30,0)); }
+    #r-field { position: absolute; left: 200px; top: 330px; width: 800px; height: 420px; }
+    #r-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 185px);
+      grid-auto-rows: 125px; gap: 20px 20px; }
+    .r-tile { position: relative; border-radius: 12px;
+      background: repeating-linear-gradient(90deg, #2a9a3e 0 9px, #23893a 9px 18px); }
+    .r-dry { position: absolute; inset: 0; border-radius: inherit;
+      background: repeating-linear-gradient(90deg, #d4c25a 0 9px, #c3b04a 9px 18px); }
+    .r-check { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px;
+      border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #r-ring { position: absolute; inset: -9px; border: 5px solid var(--orange); border-radius: 18px; opacity: 0; }
+    #r-path { position: absolute; inset: 0; overflow: visible; }
+    #r-walker { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+      border-radius: 50%; background: #fff; border: 7px solid var(--ink); opacity: 0; }
+    #r-card { position: absolute; left: 230px; top: 560px; width: 740px; padding: 28px 36px; border-radius: 28px;
+      background: #fff; box-shadow: 0 24px 60px rgba(20,20,20,0.18); opacity: 0; }
+    .r-row { display: flex; justify-content: space-between; font-size: 34px; padding: 8px 0; color: var(--muted); }
+    .r-row b { font-weight: 600; color: #959591; letter-spacing: 0.1em; }
+    #r-steps { position: absolute; left: 1130px; top: 330px; width: 640px; height: 440px; }
+    .r-step { position: absolute; left: 0; top: 0; width: 640px; }
+    .r-num { font-size: 190px; line-height: 1; font-weight: 300; color: var(--green); }
+    .r-text { margin-top: 18px; font-size: 60px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    #r-swoosh { position: absolute; left: -640px; top: -560px; width: 3200px; height: 2200px; border-radius: 1100px;
+      background: var(--green); }
+  </style>
+  <div id="root" data-composition-id="routine" data-width="1920" data-height="1080">
+    <div id="r-kick">Today, the routine looks like this.</div>
+    <div id="r-sun"></div>
+    <div id="r-field" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="r-grid">
+        <div class="r-tile"><div class="r-check"></div></div><div class="r-tile"><div class="r-check"></div></div>
+        <div class="r-tile"><div class="r-check"></div></div><div class="r-tile"><div class="r-check"></div></div>
+        <div class="r-tile"><div class="r-check"></div></div><div class="r-tile"><div class="r-check"></div></div>
+        <div class="r-tile" id="r-miss"><div class="r-dry"></div><div id="r-ring"></div></div>
+        <div class="r-tile"><div class="r-check"></div></div>
+        <div class="r-tile"><div class="r-check"></div></div><div class="r-tile"><div class="r-check"></div></div>
+        <div class="r-tile"><div class="r-check"></div></div><div class="r-tile"><div class="r-check"></div></div>
+      </div>
+      <svg id="r-path" viewBox="0 0 800 420" width="800" height="420">
+        <path id="r-route" d="M92 62 H707 Q760 62 760 117 V117 Q760 207 707 207 H92 Q40 207 40 262 Q40 352 92 352 H707"
+          fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16" />
+      </svg>
+      <div id="r-walker"></div>
+    </div>
+    <div id="r-card">
+      <div class="r-row"><span>Zone</span><b>—</b></div>
+      <div class="r-row"><span>Last checked</span><b>—</b></div>
+      <div class="r-row"><span>Checked by</span><b>—</b></div>
+    </div>
+    <div id="r-steps">
+      <div class="r-step" id="r-s1"><div class="r-num">1</div><div class="r-text" id="r-t1">Walk every zone in the <span data-c="#F7931E">afternoon heat.</span></div></div>
+      <div class="r-step" id="r-s2"><div class="r-num">2</div><div class="r-text" id="r-t2">Check each plant from memory.</div></div>
+      <div class="r-step" id="r-s3"><div class="r-num">3</div><div class="r-text" id="r-t3">Nothing is written down.</div></div>
+    </div>
+    <div id="r-swoosh" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const kick = document.querySelector("#r-kick");
+      UMA.split(kick);
+      const ts = [1, 2, 3].map((i) => { const t = document.querySelector("#r-t" + i); UMA.split(t); return t; });
+      document.querySelectorAll(".r-check").forEach((c) => {
+        c.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#16923F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      });
+      gsap.set("#r-swoosh", { rotation: -12 });
+
+      UMA.pop(tl, kick, 0.2);
+      UMA.out(tl, kick, 2.5);
+      tl.fromTo(".r-tile", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.8, ease: "expo.out",
+        stagger: { each: 0.04, from: "start", grid: [3, 4] } }, 2.7);
+
+      const step = (i, a, b) => {
+        const s = "#r-s" + i;
+        tl.fromTo(s + " .r-num", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, a);
+        UMA.pop(tl, ts[i - 1], a + 0.2, { stagger: 0.09 });
+        if (b) {
+          tl.to(s + " .r-num", { opacity: 0, y: -30, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, b);
+          UMA.out(tl, ts[i - 1], b, { stagger: 0.03 });
+        }
+      };
+
+      // 1. Walk every zone: a route draws across the field, a dot walks it, the sun warms the frame.
+      step(1, 3.1, 7.6);
+      tl.fromTo("#r-sun", { opacity: 0 }, { opacity: 1, duration: 1.6, ease: "power2.out" }, 3.2);
+      const route = document.querySelector("#r-route");
+      const len = route.getTotalLength();
+      const walker = document.querySelector("#r-walker");
+      const walk = { p: 0 };
+      const place = () => { const pt = route.getPointAtLength(walk.p * len); gsap.set(walker, { x: pt.x, y: pt.y }); };
+      tl.fromTo(walker, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 3.6);
+      tl.fromTo(walk, { p: 0 }, { p: 1, duration: 4.4, ease: "power1.inOut", onUpdate: place }, 3.6);
+      tl.fromTo(route, { opacity: 0 }, { opacity: 0.55, duration: 0.6, ease: "power2.out" }, 3.6);
+
+      // 2. Check from memory: ticks land on each tile, then fade unevenly.
+      step(2, 8.1, 12.6);
+      tl.to("#r-sun", { opacity: 0.35, duration: 1, ease: "power2.inOut" }, 8.1);
+      tl.to(walker, { opacity: 0, scale: 0.4, duration: 0.3, ease: "power2.in" }, 8.1);
+      tl.to(route, { opacity: 0, duration: 0.5, ease: "power2.in" }, 8.1);
+      tl.fromTo(".r-check", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)", stagger: 0.12 }, 8.5);
+      tl.to(".r-check", { opacity: 0.12, scale: 0.85, duration: 0.8, ease: "power2.inOut", stagger: { each: 0.18, from: "random" } }, 10.6);
+
+      // 3. Nothing written down: an empty record slides up; the missed zone is ringed.
+      step(3, 13.1, null);
+      tl.to(".r-check", { opacity: 0, duration: 0.3 }, 13.1);
+      tl.fromTo("#r-card", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 13.4);
+      tl.fromTo("#r-ring", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 15.0);
+
+      // Exit: a green swoosh sweeps over everything; concept.html carries it off the other side.
+      tl.fromTo("#r-swoosh", { x: -3600 }, { x: 0, duration: 0.45, ease: "power2.in" }, 17.55);
+
+      window.__timelines["routine"] = tl;
+    })();
+  </script>
+</template>
