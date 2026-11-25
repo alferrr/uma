@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "ad/pitch/compositions/concept.html"
+        ],
+        "createdAt": "2026-11-25T14:19:00.818Z",
+        "reason": "agent decided: the five phone screenshots start at opacity 0 in CSS and the GSAP timeline crossfades each in; verified visible in rendered frames"
+      }
+    ]
+  }
+}
