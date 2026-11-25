@@ -17,7 +17,7 @@ Build a **90-second, 1920×1080, 30 fps** motion-graphics video pitch for **Uma*
    | 0:00–0:12 | Hook | One image and one line: the user and the step where they get stuck. **No logo, no statistic.** |
    | 0:12–0:30 | Point of View | The team's POV sentence in full, split into User, Need and Insight. |
    | 0:30–0:48 | Current routine | What the grower does today, in three steps, *shown* (not a list of course phases). |
-   | 0:48–1:10 | Concept on the prototype | The real Uma screens. One critical step operated: scan the zone's QR → zone opens → tap a status → saved. |
+   | 0:48–1:10 | Concept on the prototype | The real Uma screens. One critical step operated: scan the zone's QR → zone opens → tap a status → saved. The tapped status must match the real Saved screenshot ("Okay"). |
    | 1:10–1:25 | Evidence | One coded quotation or observation from the test, **with its date**, as a quote poster. |
    | 1:25–1:30 | Close | What the team will revise: *a native speaker reviews the Cebuano and Tagalog text.* No call to download or join. |
 3. **Claims**: no percentages, peso figures, adoption claims or national statistics. "Intended to"
@@ -76,7 +76,7 @@ About 2.4 words a second, so each line fits its slot with room to breathe.
 | 0:43 | Three: nothing is written down, so a missed zone stays missed. |
 | 0:48 | So we made Uma. |
 | 0:51 | At the zone, the worker scans its QR code, and that zone opens. |
-| 0:57 | One tap says what they see. Needs water. Saved, even with no signal. |
+| 0:57 | One tap says what they see: this one is okay. Saved, even with no signal. |
 | 1:04 | Back home, the owner sees which zone needs a visit today. |
 | 1:10 | When we tested it, here is what we heard. |
 | 1:13 | *(the evidence quote, its speaker code and date)* |
