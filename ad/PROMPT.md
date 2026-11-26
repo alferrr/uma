@@ -20,8 +20,8 @@ Build a **90-second, 1920×1080, 30 fps** motion-graphics video pitch for **Uma*
    | 0:48–0:58 | Concept, part 1 | "Meet Uma", the phone rises, the worker scans the zone's QR, **the zone opens**. |
    | 0:58–1:06 | Sensor | **The moisture sensor that checks the soil by itself** (see below). Straight after "the zone opens". |
    | 1:06–1:20 | Concept, part 2 | One critical step operated: tap a status → saved → the owner's map. The tapped status must match the real Saved screenshot ("Okay"). |
-   | 1:20–1:32 | Evidence | Tito's stick figure "says" one quotation from the test, in a speech bubble, with the speaker and **today's date** in a pill, and a small note "Translated from Cebuano". The quote: *It's easy and the three buttons are clear. But does 'Okay' mean it doesn't need water yet?* |
-   | 1:32–1:44 | Close | First the revision, as one block of text: *In our test, the grower wasn't sure what 'Okay' means. We will revise the moisture labels to add a short hint under each one.* Then the ending: **"Uma. Your whole farm, in your pocket."** with the phone sliding into a pocket. No call to download or join. |
+   | 1:20–1:32 | Evidence | Tito's stick figure "says" one quotation from the test, in a speech bubble, with the speaker and **today's date** in a pill, and a small note "Translated from Cebuano". The quote: *It's easy and the three buttons are clear. But does 'Just right' mean it doesn't need water yet?* |
+   | 1:32–1:44 | Close | First the revision, as one block of text: *In our test, the grower wasn't sure what 'Just right' means. We will revise the moisture labels to add a short hint under each one.* Then the ending: **"Uma. Your whole farm, in your pocket."** with the phone sliding into a pocket. No call to download or join. |
 3. **Claims**: no percentages, peso figures, adoption claims or national statistics. "Intended to"
    is allowed. The user is **Tito Roel**, a grower from Barangay Yati (the team confirmed the name; the rubric defaults to a coded name in voiceover, so the team must hold Tito's consent to be named and quoted), never "the Carolinian community".
 4. **Stick figure only, never a real person.** Tito Roel appears as a simple stick figure
@@ -129,7 +129,7 @@ About 2.4 words a second, so each line fits its slot with room to breathe.
 | 1:14 | Back home, the owner sees which zone needs a visit today. |
 | 1:20 | When we tested it, here is what we heard. |
 | 1:22 | *(the evidence quote, its speaker and date; say it is translated from Cebuano)* |
-| 1:32 | In our test, the grower wasn't sure what 'Okay' means. We will revise the moisture labels to add a short hint under each one. |
+| 1:32 | In our test, the grower wasn't sure what 'Just right' means. We will revise the moisture labels to add a short hint under each one. |
 | 1:41 | Uma. Your whole farm, in your pocket. |
 
 ## Done when

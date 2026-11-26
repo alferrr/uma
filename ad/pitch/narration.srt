@@ -56,11 +56,11 @@ When we tested it, here is what we heard.
 
 15
 00:01:22,600 --> 00:01:30,800
-It’s easy and the three buttons are clear. But does ‘Okay’ mean it doesn’t need water yet? (Tito Roel, 26 Nov 2026, translated from Cebuano)
+It’s easy and the three buttons are clear. But does ‘Just right’ mean it doesn’t need water yet? (Tito Roel, 26 Nov 2026, translated from Cebuano)
 
 16
 00:01:32,600 --> 00:01:40,800
-In our test, the grower wasn’t sure what ‘Okay’ means. We will revise the moisture labels to add a short hint under each one.
+In our test, the grower wasn’t sure what ‘Just right’ means. We will revise the moisture labels to add a short hint under each one.
 
 17
 00:01:41,500 --> 00:01:44,000
