@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-25T14:19:00.818Z",
         "reason": "agent decided: the five phone screenshots start at opacity 0 in CSS and the GSAP timeline crossfades each in; verified visible in rendered frames"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "ad/pitch/compositions/concept2.html"
+        ],
+        "createdAt": "2026-11-26T03:08:52.416Z",
+        "reason": "agent decided: the three phone screenshots start at opacity 0 in CSS and the GSAP timeline crossfades each in; verified visible in rendered frames"
       }
     ]
   }
