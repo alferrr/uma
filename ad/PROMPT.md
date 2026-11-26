@@ -19,7 +19,7 @@ Build a **90-second, 1920×1080, 30 fps** motion-graphics video pitch for **Uma*
    | 0:30–0:48 | Current routine | What the grower does today, in three steps, *shown* (not a list of course phases). |
    | 0:48–1:10 | Concept on the prototype | The real Uma screens. One critical step operated: scan the zone's QR → zone opens → tap a status → saved. The tapped status must match the real Saved screenshot ("Okay"). |
    | 1:10–1:22 | Evidence | Tito's stick figure "says" one quotation or observation from the test, in a speech bubble, **with its date** in a pill. |
-   | 1:22–1:30 | Close | First the revision: *a native speaker reviews the Cebuano and Tagalog text.* Then the ending: **"Uma. Your whole farm, in your pocket."** with the phone sliding into a pocket. No call to download or join. |
+   | 1:22–1:34 | Close | First the revision: *the grower wasn't sure what 'Just right' means, so we will revise the moisture labels to add a short hint under each one.* Then the ending: **"Uma. Your whole farm, in your pocket."** with the phone sliding into a pocket. No call to download or join. |
 3. **Claims**: no percentages, peso figures, adoption claims or national statistics. "Intended to"
    is allowed. The user is **Tito Roel**, a grower from Barangay Yati (the team confirmed the name; the rubric defaults to a coded name in voiceover, so the team must hold Tito's consent to be named and quoted), never "the Carolinian community".
 4. **Stick figure only, never a real person.** Tito Roel appears as a simple stick figure
@@ -101,9 +101,10 @@ About 2.4 words a second, so each line fits its slot with room to breathe.
 | 0:57 | One tap says what they see: this one is okay. Saved, even with no signal. |
 | 1:04 | Back home, the owner sees which zone needs a visit today. |
 | 1:10 | When we tested it, here is what Tito said. |
-| 1:13 | *(the evidence quote, its speaker and date)* |
-| 1:23 | Next, a native speaker reviews our Cebuano and Tagalog text. |
-| 1:27 | Uma. Your whole farm, in your pocket. |
+| 1:13 | *(the evidence quote, its speaker and date; say it is translated from Cebuano)* |
+| 1:22 | In our test, the grower wasn't sure what 'Just right' means. We will revise the moisture labels to add a short hint under each one. |
+| 1:31 | Uma. Your whole farm, in your pocket. |
+
 
 ## Done when
 
