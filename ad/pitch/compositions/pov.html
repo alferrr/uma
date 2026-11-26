@@ -1,20 +1,48 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: var(--mint); }
-    #p-kick { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
-    #p-pill { display: inline-block; padding: 14px 34px; border: 3px solid var(--green); border-radius: 999px;
-      color: var(--green); font-size: 34px; font-weight: 500; letter-spacing: 0.01em; }
-    #p-dots { position: absolute; left: 0; right: 0; top: 290px; display: flex; justify-content: center; gap: 14px; }
+    #p-kick { position: absolute; left: 0; right: 0; top: 150px; text-align: center; }
+    #p-pill { display: inline-block; padding: 12px 30px; border: 3px solid var(--green); border-radius: 999px;
+      color: var(--green); font-size: 30px; font-weight: 500; letter-spacing: 0.01em; }
+    #p-dots { position: absolute; left: 0; right: 0; top: 238px; display: flex; justify-content: center; gap: 14px; }
     .p-dot { width: 56px; height: 8px; border-radius: 8px; background: #cfe6d6; overflow: hidden; }
     .p-fill { width: 100%; height: 100%; background: var(--green); transform-origin: 0 50%; transform: scaleX(0); }
-    .p-part { position: absolute; left: 160px; right: 160px; top: 400px; text-align: center; }
-    .p-label { font-size: 30px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 26px; }
-    .p-text { font-size: 66px; line-height: 1.22; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+
+    #p-stage { position: absolute; left: 160px; top: 330px; width: 1600px; height: 470px; }
+    #p-ground { position: absolute; left: 0; top: 404px; width: 1600px; height: 12px; border-radius: 12px;
+      background: rgba(22,146,63,0.35); transform-origin: 0 50%; }
+    .p-plant { position: absolute; top: 328px; width: 84px; height: 78px; color: #2a9a3e; transform-origin: 50% 100%; }
+    #p-tito { position: absolute; left: 0; top: 184px; width: 130px; height: 260px; }
+    #p-man { position: absolute; inset: 0; }
+    #p-tagwrap { position: absolute; left: -100px; top: -64px; width: 330px; display: flex; justify-content: center; }
+    #p-tag { padding: 8px 24px; border-radius: 999px; background: var(--green); color: #fff; font-size: 30px; font-weight: 600; white-space: nowrap; opacity: 0; }
+
+    #p-sun { position: absolute; left: 1340px; top: 0; width: 150px; height: 150px; opacity: 0; }
+    #p-bub { position: absolute; left: 760px; top: 20px; width: 384px; height: 226px; padding: 28px; border-radius: 40px;
+      background: #fff; box-shadow: 0 20px 50px rgba(20,20,20,0.16); transform-origin: 0 100%; opacity: 0; }
+    #p-bub .t { position: absolute; width: 100px; height: 78px; border-radius: 10px;
+      background: repeating-linear-gradient(90deg, #2a9a3e 0 8px, #23893a 8px 16px); }
+    #p-bub .t.dry { background: repeating-linear-gradient(90deg, #d4c25a 0 8px, #c3b04a 8px 16px); }
+    #p-bring { position: absolute; left: 128px; top: 120px; width: 118px; height: 96px; border: 5px solid var(--orange);
+      border-radius: 18px; opacity: 0; }
+    #p-q { position: absolute; left: 128px; top: 120px; width: 118px; height: 96px; display: flex; align-items: center;
+      justify-content: center; color: #fff; font-size: 52px; font-weight: 700; opacity: 0; }
+    .p-c { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 8px 20px rgba(20,20,20,0.14); opacity: 0; }
+
+    #p-clip { position: absolute; left: 120px; top: 60px; width: 300px; height: 210px; padding: 30px 28px; border-radius: 26px;
+      background: #fff; box-shadow: 0 20px 50px rgba(20,20,20,0.16); opacity: 0; }
+    .p-row { display: flex; align-items: center; gap: 16px; height: 42px; }
+    .p-box { width: 22px; height: 22px; border-radius: 6px; border: 3px solid #d6d6d1; flex: none; }
+    .p-cl { flex: 1; height: 8px; border-radius: 8px; background: #e3e3df; transform-origin: 0 50%; }
+
+    .p-part { position: absolute; left: 160px; right: 160px; top: 812px; text-align: center; }
+    .p-label { font-size: 28px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+    .p-text { font-size: 50px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
     #p-white { position: absolute; inset: 0; background: #fff; opacity: 0; }
   </style>
   <div id="root" data-composition-id="pov" data-width="1920" data-height="1080"
     data-composition-variables='[
-      {"id":"pov_user","type":"string","label":"POV: the user","default":"[Grower A, a small grower in Barangay Yati with a big plot and few hands,]"},
+      {"id":"pov_user","type":"string","label":"POV: the user","default":"[Tito Roel, a small grower in Barangay Yati with a big plot and few hands,]"},
       {"id":"pov_need","type":"string","label":"POV: the need","default":"[needs to know which zones need a visit today,]"},
       {"id":"pov_insight","type":"string","label":"POV: the insight","default":"[because plants dry out unnoticed when no one records the last check.]"}
     ]'>
@@ -24,6 +52,38 @@
       <div class="p-dot"><div class="p-fill" id="p-f2"></div></div>
       <div class="p-dot"><div class="p-fill" id="p-f3"></div></div>
     </div>
+
+    <div id="p-stage" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="p-ground"></div>
+      <div id="p-plants"></div>
+      <div id="p-sun">
+        <svg viewBox="0 0 150 150" width="150" height="150">
+          <g id="p-rays" stroke="#F7931E" stroke-width="7" stroke-linecap="round">
+            <path d="M75 8V26M75 124V142M8 75H26M124 75H142M28 28L40 40M110 110L122 122M122 28L110 40M40 110L28 122" />
+          </g>
+          <circle cx="75" cy="75" r="30" fill="#F7931E" />
+        </svg>
+      </div>
+      <div id="p-clip">
+        <div class="p-row"><div class="p-box"></div><div class="p-cl"></div></div>
+        <div class="p-row"><div class="p-box"></div><div class="p-cl"></div></div>
+        <div class="p-row"><div class="p-box"></div><div class="p-cl"></div></div>
+        <div class="p-row"><div class="p-box"></div><div class="p-cl"></div></div>
+      </div>
+      <div id="p-tito">
+        <div id="p-tagwrap"><div id="p-tag">Tito Roel</div></div>
+        <div id="p-man"></div>
+      </div>
+      <div class="p-c" id="p-c1" style="left: 722px; top: 262px; width: 24px; height: 24px"></div>
+      <div class="p-c" id="p-c2" style="left: 694px; top: 300px; width: 14px; height: 14px"></div>
+      <div id="p-bub">
+        <div class="t" style="left: 28px; top: 28px"></div><div class="t" style="left: 142px; top: 28px"></div><div class="t" style="left: 256px; top: 28px"></div>
+        <div class="t" style="left: 28px; top: 120px"></div><div class="t dry" style="left: 142px; top: 120px"></div><div class="t" style="left: 256px; top: 120px"></div>
+        <div id="p-bring"></div>
+        <div id="p-q">?</div>
+      </div>
+    </div>
+
     <div class="p-part" id="p-1"><div class="p-label">The user</div><div class="p-text" id="p-t1"></div></div>
     <div class="p-part" id="p-2"><div class="p-label">Needs</div><div class="p-text" id="p-t2"></div></div>
     <div class="p-part" id="p-3"><div class="p-label">Because</div><div class="p-text" id="p-t3"></div></div>
@@ -35,10 +95,56 @@
       const texts = [v.pov_user, v.pov_need, v.pov_insight];
       const tl = gsap.timeline({ paused: true });
 
+      // Nine sprouts along the ground: the plot Tito looks after.
+      const sprout = '<svg viewBox="14 15 28 26" width="84" height="78" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 40V22"/><path d="M28 30c-6.5 0-10-3.6-10-9.5 6.5 0 10 3.6 10 9.5Z"/><path d="M28 27c0-5.9 3.5-9.5 10-9.5 0 5.9-3.5 9.5-10 9.5Z"/></svg>';
+      const plantBox = document.querySelector("#p-plants");
+      for (let i = 0; i < 9; i++) {
+        const d = document.createElement("div");
+        d.className = "p-plant"; d.id = "p-pl" + i; d.style.left = 90 + i * 170 + "px"; d.innerHTML = sprout;
+        plantBox.appendChild(d);
+      }
+      const m = UMA.man(document.querySelector("#p-man"));
+      gsap.set("#p-tito", { x: -220 });
+      gsap.set("#p-rays", { svgOrigin: "75 75" });
+
       tl.fromTo("#p-pill", { opacity: 0, scale: 0.8, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.1);
       tl.fromTo(".p-dot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 0.3);
+      tl.fromTo("#p-ground", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 0.5);
+      tl.fromTo(".p-plant", { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.6, ease: "expo.out", stagger: 0.07 }, 0.6);
 
-      // User, need, insight: one line at a time, each held about 5 s for the voice.
+      // 1. The user: one small figure, a big plot.
+      UMA.walk(tl, m, 1.0, 2.4, 8);
+      tl.fromTo("#p-tito", { x: -220 }, { x: 560, duration: 2.4, ease: "sine.out", immediateRender: false }, 1.0);
+      tl.fromTo("#p-tag", { opacity: 0, y: 12, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 3.5);
+      tl.to(m.armR, { rotation: -135, duration: 0.35, ease: "power2.out" }, 3.9);
+      tl.to(m.armR, { rotation: -110, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 3 }, 4.25);
+      tl.to(m.armR, { rotation: 0, duration: 0.4, ease: "power2.inOut" }, 5.3);
+      tl.to("#p-tag", { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, 6.0);
+
+      // 2. The need: hand against the sun, a thought bubble of zones, one of them marked.
+      tl.to(m.armR, { rotation: -150, duration: 0.5, ease: "power2.out" }, 6.5);
+      tl.to(m.head, { rotation: -8, duration: 0.5, ease: "power2.out" }, 6.5);
+      tl.fromTo("#p-sun", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, 6.6);
+      tl.fromTo("#p-rays", { rotation: 0 }, { rotation: 60, duration: 5, ease: "none" }, 6.6);
+      tl.fromTo(["#p-c2", "#p-c1"], { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out", stagger: 0.15 }, 7.0);
+      tl.fromTo("#p-bub", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 7.4);
+      tl.fromTo("#p-bub .t", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out", stagger: 0.08 }, 7.8);
+      tl.fromTo("#p-bring", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 8.8);
+      tl.to("#p-bring", { scale: 1.1, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 9.5);
+      tl.fromTo("#p-q", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 9.1);
+      tl.to(["#p-bub", "#p-c1", "#p-c2", "#p-sun"], { opacity: 0, scale: 0.6, duration: 0.35, ease: "power2.in" }, 11.0);
+      tl.to(m.head, { rotation: 0, duration: 0.4, ease: "power2.inOut" }, 11.4);
+      tl.to(m.armR, { rotation: 0, duration: 0.4, ease: "power2.inOut" }, 11.5);
+
+      // 3. The insight: he walks past a plant that dries out; nothing is written down.
+      tl.fromTo("#p-clip", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 12.1);
+      tl.fromTo(".p-cl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out", stagger: 0.12 }, 12.5);
+      UMA.walk(tl, m, 12.0, 4.8, 14);
+      tl.to("#p-tito", { x: 1750, duration: 4.8, ease: "none" }, 12.0);
+      tl.to("#p-pl5", { rotation: 58, color: "#c3b04a", duration: 3, ease: "power1.inOut" }, 12.8);
+      tl.to("#p-stage", { opacity: 0, duration: 0.3, ease: "power2.in" }, 17.0);
+
+      // Words, one part at a time, kept short at the bottom.
       const slots = [[0.9, 5.9], [6.4, 11.4], [11.9, 17.1]];
       slots.forEach(([a, b], i) => {
         const part = document.querySelector("#p-" + (i + 1));
