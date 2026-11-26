@@ -1,6 +1,6 @@
 1
 00:00:01,000 --> 00:00:05,600
-Grower A tends a big plot in Barangay Yati, with only a few hands.
+Tito Roel tends a big plot in Barangay Yati, with only a few hands.
 
 2
 00:00:06,000 --> 00:00:11,600
@@ -47,13 +47,17 @@ One tap says what they see: this one is okay. Saved, even with no signal.
 Back home, the owner sees which zone needs a visit today.
 
 13
-00:01:10,300 --> 00:01:12,800
-When we tested it, here is what we heard.
+00:01:10,300 --> 00:01:12,600
+When we tested it, here is what Tito said.
 
 14
-00:01:13,000 --> 00:01:24,200
-[Evidence quote or observation] — [Grower A], [date of test]
+00:01:13,000 --> 00:01:21,600
+[Evidence quote or observation] — Tito Roel, [date of test]
 
 15
-00:01:25,300 --> 00:01:29,800
+00:01:23,000 --> 00:01:26,600
 Next, a native speaker reviews our Cebuano and Tagalog text.
+
+16
+00:01:27,300 --> 00:01:29,800
+Uma. Your whole farm, in your pocket.
