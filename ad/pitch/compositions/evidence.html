@@ -1,27 +1,30 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: var(--green); }
-    #e-kick { position: absolute; left: 0; right: 0; top: 180px; text-align: center; color: #fff;
-      font-size: 44px; font-weight: 300; letter-spacing: 0.01em; }
-    #e-mark { position: absolute; left: 0; right: 0; top: 230px; text-align: center; color: rgba(255,255,255,0.22);
-      font-size: 300px; line-height: 1; font-weight: 700; }
-    #e-quote { position: absolute; left: 200px; right: 200px; top: 420px; text-align: center; color: #fff;
-      font-size: 68px; line-height: 1.22; font-weight: 500; letter-spacing: -0.015em; }
-    #e-src { position: absolute; left: 0; right: 0; top: 720px; display: flex; justify-content: center; }
+    #e-kick { position: absolute; left: 0; right: 0; top: 130px; text-align: center; color: #fff;
+      font-size: 40px; font-weight: 300; letter-spacing: 0.01em; }
+    #e-ground { position: absolute; left: 160px; top: 864px; width: 1600px; height: 6px; border-radius: 6px; background: rgba(255,255,255,0.35); transform-origin: 0 50%; }
+    #e-man { position: absolute; left: 230px; top: 470px; width: 230px; height: 460px; }
+    #e-bubble { position: absolute; left: 620px; top: 290px; width: 1080px; padding: 56px 72px; border-radius: 56px; background: #fff;
+      transform-origin: 0 60%; opacity: 0; }
+    #e-tail { position: absolute; left: -46px; top: 150px; width: 56px; height: 64px; background: #fff; clip-path: polygon(100% 0, 0 55%, 100% 100%); }
+    #e-quote { color: var(--ink); font-size: 54px; line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; }
+    #e-src { position: absolute; left: 620px; top: 700px; display: flex; }
     #e-pill { height: 84px; border-radius: 42px; background: #fff; overflow: hidden; display: flex; align-items: center;
       justify-content: center; white-space: nowrap; padding: 0 44px; color: var(--green); font-size: 38px; font-weight: 600; }
     #e-pill-tx { display: inline-block; }
-    #e-white { position: absolute; left: 960px; top: 762px; width: 84px; height: 84px; margin: -42px 0 0 -42px;
+    #e-white { position: absolute; left: 662px; top: 742px; width: 84px; height: 84px; margin: -42px 0 0 -42px;
       border-radius: 50%; background: #fff; opacity: 0; }
   </style>
   <div id="root" data-composition-id="evidence" data-width="1920" data-height="1080"
     data-composition-variables='[
       {"id":"evidence_quote","type":"string","label":"Evidence: quote or observation","default":"[Paste the coded quotation or observation from the test]"},
-      {"id":"evidence_source","type":"string","label":"Evidence: speaker code and date","default":"[Grower A] · [date of test]"}
+      {"id":"evidence_source","type":"string","label":"Evidence: speaker and date","default":"Tito Roel · [date of test]"}
     ]'>
     <div id="e-kick">When we tested it, here is what we heard.</div>
-    <div id="e-mark">“</div>
-    <div id="e-quote" data-hold data-layout-allow-overlap></div>
+    <div id="e-ground"></div>
+    <div id="e-man"></div>
+    <div id="e-bubble" data-layout-allow-overflow><div id="e-tail"></div><div id="e-quote" data-hold data-layout-allow-overlap></div></div>
     <div id="e-src"><div id="e-pill"><span id="e-pill-tx"></span></div></div>
     <div id="e-white"></div>
   </div>
@@ -31,26 +34,35 @@
       const quote = document.querySelector("#e-quote");
       quote.textContent = "“" + (v.evidence_quote || "") + "”";
       UMA.split(quote);
-      document.querySelector("#e-pill-tx").textContent = "— " + (v.evidence_source || "");
+      document.querySelector("#e-pill-tx").textContent = v.evidence_source || "";
       const pillW = document.querySelector("#e-pill").offsetWidth;
+      const m = UMA.man(document.querySelector("#e-man"), { ink: "#fff", hat: "#fff" });
 
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#e-kick", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 0.3);
-      tl.to("#e-kick", { opacity: 0.55, duration: 0.6, ease: "power2.inOut" }, 2.6);
-      tl.fromTo("#e-mark", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "expo.out" }, 2.4);
-      UMA.pop(tl, quote, 2.8, { from: "#BFE8CC", ink: "#FFFFFF", stagger: 0.08 });
+      tl.fromTo("#e-ground", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 0.3);
+      tl.fromTo("#e-man", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.5);
+      tl.to("#e-kick", { opacity: 0.55, duration: 0.6, ease: "power2.inOut" }, 2.4);
 
-      // The source pill opens from a dot, like the app's pill buttons.
-      tl.fromTo("#e-pill", { width: 84, opacity: 0 }, { width: pillW, opacity: 1, duration: 0.6, ease: "expo.out" }, 5.6);
-      tl.fromTo("#e-pill-tx", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 5.9);
+      // He speaks: an arm lifts and gestures while the bubble opens from his side.
+      tl.fromTo("#e-bubble", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.65, ease: "expo.out" }, 1.3);
+      tl.to(m.armR, { rotation: -125, duration: 0.4, ease: "power2.out" }, 1.5);
+      tl.to(m.armR, { rotation: -95, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 7 }, 1.9);
+      tl.to(m.armR, { rotation: 0, duration: 0.4, ease: "power2.inOut" }, 5.7);
+      UMA.pop(tl, quote, 1.8, { stagger: 0.07 });
 
-      // Out: the quote leaves, the pill collapses into a dot, the dot grows to white.
-      UMA.out(tl, quote, 13.4, { grey: "#9ED3AF", stagger: 0.015 });
-      tl.to(["#e-kick", "#e-mark"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 13.5);
-      tl.to("#e-pill-tx", { opacity: 0, duration: 0.15 }, 13.8);
-      tl.to("#e-pill", { width: 84, padding: 0, duration: 0.4, ease: "power3.inOut" }, 13.85);
-      tl.set("#e-white", { opacity: 1 }, 14.25);
-      tl.to("#e-white", { scale: 30, duration: 0.7, ease: "power3.in" }, 14.25);
+      // The date pill opens from a dot, like the app's pill buttons.
+      tl.fromTo("#e-pill", { width: 84, opacity: 0 }, { width: pillW, opacity: 1, duration: 0.6, ease: "expo.out" }, 4.6);
+      tl.fromTo("#e-pill-tx", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 4.9);
+
+      // Out: the bubble leaves, the pill collapses to a dot, the dot grows to white.
+      UMA.out(tl, quote, 9.9, { stagger: 0.012 });
+      tl.to("#e-bubble", { opacity: 0, scale: 0.9, duration: 0.3, ease: "power2.in" }, 10.2);
+      tl.to(["#e-kick", "#e-man", "#e-ground"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 10.2);
+      tl.to("#e-pill-tx", { opacity: 0, duration: 0.15 }, 10.3);
+      tl.to("#e-pill", { width: 84, padding: 0, duration: 0.4, ease: "power3.inOut" }, 10.35);
+      tl.set("#e-white", { opacity: 1 }, 10.75);
+      tl.to("#e-white", { scale: 30, duration: 0.7, ease: "power3.in" }, 10.75);
 
       window.__timelines["evidence"] = tl;
     })();
