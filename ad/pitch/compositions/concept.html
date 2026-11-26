@@ -38,10 +38,6 @@
   </style>
   <div id="root" data-composition-id="concept" data-width="1920" data-height="1080">
     <div id="c-glow"></div>
-    <svg id="c-stroke" viewBox="0 0 1920 1080" width="1920" height="1080">
-      <path id="c-stroke-path" d="M-200 900 C 400 760, 700 300, 1100 380 S 1700 640, 2150 180" fill="none"
-        stroke="#16923F" stroke-width="210" stroke-linecap="round" />
-    </svg>
     <div id="c-meet" data-layout-allow-overflow>
       <span id="c-meet-w"><span class="l">M</span><span class="l">e</span><span class="l">e</span><span class="l">t</span></span>
       <svg id="c-mark" viewBox="0 0 56 56" fill="none" stroke="#16923F" stroke-width="3">
@@ -57,31 +53,14 @@
     <div class="c-label c-right" id="c-ra1">scan its QR code.</div>
     <div class="c-label c-left" id="c-la2">The zone</div>
     <div class="c-label c-right" id="c-ra2">opens.</div>
-    <div class="c-label c-left" id="c-la3">Saved,</div>
-    <div class="c-label c-right" id="c-ra3">even with no signal.</div>
-    <div class="c-label c-left" id="c-la4">Back home,</div>
-    <div class="c-label c-right" id="c-ra4">the whole farm.</div>
     <div id="c-phone" data-layout-allow-overflow data-layout-allow-overlap>
       <div id="c-bezel"></div>
       <div id="c-screen">
         <img class="c-shot" id="c-s-scan" src="assets/screens/scan.png" alt="Uma Scan screen" />
         <img class="c-shot" id="c-s-zone" src="assets/screens/zone.png" alt="Uma Zone details screen" />
-        <img class="c-shot" id="c-s-check" src="assets/screens/checkin.png" alt="Uma Check-in screen" />
-        <img class="c-shot" id="c-s-saved" src="assets/screens/saved.png" alt="Uma Check saved screen" />
-        <img class="c-shot" id="c-s-map" src="assets/screens/map.png" alt="Uma farm Map screen" />
         <div id="c-scanline"></div>
       </div>
-      <div id="c-row">
-        <div id="c-row-fill"></div>
-        <div id="c-row-ic"><svg id="c-tick" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2"
-          stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <span id="c-row-tx">Okay</span>
-      </div>
-      <div id="c-zring"></div>
     </div>
-    <div id="c-pill" class="c-pill"><span>One tap says what they see.</span></div>
-    <div id="c-pill2" class="c-pill"><span>Which zone needs a visit today?</span></div>
-    <div id="c-pointer"></div>
     <div id="c-flood"></div>
     <div id="c-swoosh" data-layout-allow-overflow></div>
   </div>
@@ -103,7 +82,7 @@
       tl.to("#c-meet", { x: -1600, filter: "blur(22px)", duration: 0.32, ease: "power3.in" }, 2.8);
 
       // Phone rises into the green glow.
-      const shots = ["scan", "zone", "check", "saved", "map"].map((n) => "#c-s-" + n);
+      const shots = ["scan", "zone"].map((n) => "#c-s-" + n);
       gsap.set(shots[0], { opacity: 1 });
       tl.fromTo("#c-glow", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power2.out" }, 2.95);
       tl.fromTo("#c-phone", { y: 1150, scale: 0.92 }, { y: 0, scale: 1, duration: 1.0, ease: "expo.out" }, 3.0);
@@ -127,50 +106,9 @@
       swap(shots[0], shots[1], 7.0);
       labelIn(2, 7.2);
 
-      // Check in: punch into the status rows, focus-pull "Okay" (the saved screen says Okay), one tap.
-      labelOut(2, 9.4);
-      swap(shots[1], shots[2], 9.6);
-      tl.to("#c-phone", { scale: 2.3, y: 90, transformOrigin: "200px 295px", duration: 0.9, ease: "power2.inOut" }, 10.0);
-      tl.fromTo("#c-pill", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 10.5);
-      tl.fromTo("#c-screen", { filter: "blur(0px)" }, { filter: "blur(5px)", duration: 0.5, ease: "power2.out" }, 10.9);
-      tl.fromTo("#c-row", { opacity: 0, scale: 1 }, { opacity: 1, scale: 1.05, duration: 0.5, ease: "power3.out" }, 10.9);
-      tl.fromTo("#c-pointer", { opacity: 0, x: 1560, y: 980 }, { opacity: 1, x: 1010, y: 477, duration: 0.8, ease: "power3.out" }, 11.1);
-      tl.to("#c-pointer", { scale: 0.75, duration: 0.1, ease: "power2.in" }, 12.0);
-      tl.to("#c-pointer", { scale: 1, duration: 0.25, ease: "power2.out" }, 12.1);
-      tl.to("#c-row-fill", { opacity: 1, duration: 0.25, ease: "power2.out" }, 12.05);
-      tl.to("#c-row-tx", { color: "#fff", duration: 0.25 }, 12.05);
-      tl.to("#c-row-ic", { backgroundColor: "#fff", duration: 0.25 }, 12.05);
-      tl.to("#c-pointer", { opacity: 0, y: 640, duration: 0.3, ease: "power2.in" }, 13.0);
-      tl.to("#c-pill", { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, 13.1);
-
-      // Saved: zoom back out under the screen change.
-      tl.to("#c-row", { opacity: 0, duration: 0.25, ease: "power2.in" }, 13.3);
-      tl.to("#c-screen", { filter: "blur(0px)", duration: 0.3 }, 13.3);
-      swap(shots[2], shots[3], 13.4);
-      tl.to("#c-phone", { scale: 1, y: 0, duration: 0.8, ease: "power2.inOut" }, 13.3);
-      labelIn(3, 14.0);
-      labelOut(3, 15.9);
-
-      // Back home: a green swoosh carries the phone to the map.
-      const sp = document.querySelector("#c-stroke-path");
-      const L = sp.getTotalLength();
-      tl.fromTo(sp, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.inOut" }, 16.0);
-      tl.to("#c-phone", { scale: 0.9, duration: 0.3, ease: "power2.in" }, 16.0);
-      swap(shots[3], shots[4], 16.3);
-      tl.to("#c-phone", { scale: 1, duration: 0.5, ease: "expo.out" }, 16.35);
-      tl.to(sp, { attr: { "stroke-dashoffset": -L }, duration: 0.6, ease: "power2.inOut" }, 16.6);
-      labelIn(4, 17.0);
-      labelOut(4, 18.6);
-
-      // Which zone needs a visit: punch into Z-04, ring it.
-      tl.to("#c-phone", { scale: 2.6, x: -96, y: -13, transformOrigin: "296px 468px", duration: 0.9, ease: "power2.inOut" }, 18.7);
-      tl.to("#c-glow", { opacity: 0, duration: 0.6 }, 18.7);
-      tl.fromTo("#c-zring", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 19.45);
-      tl.fromTo("#c-pill2", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 19.0);
-
-      // Out: a green colour flood from Z-04 into the evidence panel.
-      tl.to("#c-pill2", { opacity: 0, duration: 0.2 }, 21.25);
-      tl.fromTo("#c-flood", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.6, ease: "power2.inOut" }, 21.35);
+      // Out: the label leaves and a green iris closes over the phone, into the sensor.
+      labelOut(2, 9.0);
+      tl.fromTo("#c-flood", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.7, ease: "power2.inOut" }, 9.2);
 
       window.__timelines["concept"] = tl;
     })();

@@ -1,0 +1,137 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--green); }
+    #d-world { position: absolute; inset: 0; background: #fff; clip-path: circle(0px at 960px 540px); }
+    #d-swoosh { position: absolute; left: -640px; top: -560px; width: 3200px; height: 2200px; border-radius: 1100px; background: var(--green); z-index: 20; }
+    #d-meet { position: absolute; left: 0; right: 0; top: 470px; height: 150px; display: flex; justify-content: center; align-items: center;
+      gap: 34px; font-size: 128px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+    #d-meet .l { display: inline-block; }
+    #d-uma .l { color: var(--green); }
+    #d-mark { width: 132px; height: 132px; }
+    #d-glow { position: absolute; left: 360px; top: 40px; width: 1200px; height: 1000px; opacity: 0;
+      background: radial-gradient(ellipse at 50% 55%, rgba(22,146,63,0.55), rgba(22,146,63,0.18) 40%, rgba(22,146,63,0) 68%); }
+    #d-stroke { position: absolute; inset: 0; overflow: visible; }
+    #d-phone { position: absolute; left: 760px; top: 86px; width: 400px; height: 869px; }
+    #d-bezel { position: absolute; inset: -11px; border-radius: 66px; background: #141414;
+      box-shadow: 0 40px 90px rgba(20,20,20,0.28); }
+    #d-screen { position: absolute; inset: 0; border-radius: 56px; overflow: hidden; background: #fff; }
+    .d-shot { position: absolute; inset: 0; width: 400px; height: 869px; opacity: 0; }
+    #d-scanline { position: absolute; left: 124px; top: 372px; width: 152px; height: 4px; border-radius: 4px; opacity: 0;
+      background: var(--green); box-shadow: 0 0 18px 4px rgba(22,146,63,0.6); }
+    #d-row { position: absolute; left: 21px; top: 257px; width: 358px; height: 78px; border-radius: 39px; background: #fff;
+      display: flex; align-items: center; gap: 18px; padding-left: 10px; opacity: 0;
+      box-shadow: 0 10px 30px rgba(22,146,63,0.35); font-size: 21px; font-weight: 500; color: var(--ink); }
+    #d-row-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--orange); opacity: 0; }
+    #d-row-ic { position: relative; width: 58px; height: 58px; border-radius: 50%; background: var(--panel);
+      display: flex; align-items: center; justify-content: center; }
+    #d-row-tx { position: relative; }
+    #d-zring { position: absolute; left: 203px; top: 365px; width: 187px; height: 206px; border: 3px solid var(--orange);
+      border-radius: 9px; opacity: 0; }
+    .d-label { position: absolute; top: 500px; width: 520px; font-size: 44px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+    .d-left { left: 170px; text-align: right; }
+    .d-right { left: 1230px; text-align: left; }
+    .d-pill { position: absolute; left: 0; right: 0; top: 70px; text-align: center; opacity: 0; }
+    .d-pill span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #fff; color: var(--ink);
+      font-size: 44px; font-weight: 600; box-shadow: 0 14px 40px rgba(20,20,20,0.18); }
+    #d-pointer { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+      background: rgba(255,255,255,0.92); border: 6px solid var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,0.25); opacity: 0; }
+    #d-flood { position: absolute; inset: 0; background: var(--green); clip-path: circle(0px at 960px 540px); }
+  </style>
+  <div id="root" data-composition-id="concept2" data-width="1920" data-height="1080">
+    <div id="d-world" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="d-glow"></div>
+      <svg id="d-stroke" viewBox="0 0 1920 1080" width="1920" height="1080">
+        <path id="d-stroke-path" d="M-200 900 C 400 760, 700 300, 1100 380 S 1700 640, 2150 180" fill="none"
+          stroke="#16923F" stroke-width="210" stroke-linecap="round" />
+      </svg>
+      <div class="d-label d-left" id="d-la3">Saved,</div>
+      <div class="d-label d-right" id="d-ra3">even with no signal.</div>
+      <div class="d-label d-left" id="d-la4">Back home,</div>
+      <div class="d-label d-right" id="d-ra4">the whole farm.</div>
+      <div id="d-phone" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="d-bezel"></div>
+        <div id="d-screen">
+          <img class="d-shot" id="d-s-check" src="assets/screens/checkin.png" alt="Uma Check-in screen" />
+          <img class="d-shot" id="d-s-saved" src="assets/screens/saved.png" alt="Uma Check saved screen" />
+          <img class="d-shot" id="d-s-map" src="assets/screens/map.png" alt="Uma farm Map screen" />
+        </div>
+        <div id="d-row">
+          <div id="d-row-fill"></div>
+          <div id="d-row-ic"><svg id="d-tick" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <span id="d-row-tx">Okay</span>
+        </div>
+        <div id="d-zring"></div>
+      </div>
+      <div id="d-pill" class="d-pill"><span>One tap says what they see.</span></div>
+      <div id="d-pill2" class="d-pill"><span>Which zone needs a visit today?</span></div>
+      <div id="d-pointer"></div>
+    </div>
+    <div id="d-flood"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const shots = ["check", "saved", "map"].map((n) => "#d-s-" + n);
+      gsap.set(shots[0], { opacity: 1 });
+      gsap.set(".d-label", { opacity: 0 });
+      const labelIn = (n, t) => tl.fromTo(["#d-la" + n, "#d-ra" + n], { opacity: 0, x: (i) => (i ? -24 : 24), filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out", stagger: 0.15 }, t);
+      const labelOut = (n, t) => tl.to(["#d-la" + n, "#d-ra" + n], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, t);
+      const swap = (from, to, t) => {
+        tl.fromTo(to, { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, t);
+        tl.to(from, { opacity: 0, duration: 0.3, ease: "power2.in" }, t + 0.1);
+      };
+
+      // In: a white iris opens out of the sensor's green and the phone rises into the glow.
+      tl.fromTo("#d-world", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1300px at 960px 540px)", duration: 0.8, ease: "power2.inOut" }, 0.05);
+      tl.fromTo("#d-glow", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power2.out" }, 0.3);
+      tl.fromTo("#d-phone", { y: 1150, scale: 0.92 }, { y: 0, scale: 1, duration: 1.0, ease: "expo.out" }, 0.3);
+
+      // Check in: punch into the status rows, focus-pull "Okay" (the saved screen says Okay), one tap.
+      tl.to("#d-phone", { scale: 2.3, y: 90, transformOrigin: "200px 295px", duration: 0.9, ease: "power2.inOut" }, 1.7);
+      tl.fromTo("#d-pill", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.2);
+      tl.fromTo("#d-screen", { filter: "blur(0px)" }, { filter: "blur(5px)", duration: 0.5, ease: "power2.out" }, 2.6);
+      tl.fromTo("#d-row", { opacity: 0, scale: 1 }, { opacity: 1, scale: 1.05, duration: 0.5, ease: "power3.out" }, 2.6);
+      tl.fromTo("#d-pointer", { opacity: 0, x: 1560, y: 980 }, { opacity: 1, x: 1010, y: 477, duration: 0.8, ease: "power3.out" }, 2.8);
+      tl.to("#d-pointer", { scale: 0.75, duration: 0.1, ease: "power2.in" }, 3.7);
+      tl.to("#d-pointer", { scale: 1, duration: 0.25, ease: "power2.out" }, 3.8);
+      tl.to("#d-row-fill", { opacity: 1, duration: 0.25, ease: "power2.out" }, 3.75);
+      tl.to("#d-row-tx", { color: "#fff", duration: 0.25 }, 3.75);
+      tl.to("#d-row-ic", { backgroundColor: "#fff", duration: 0.25 }, 3.75);
+      tl.to("#d-pointer", { opacity: 0, y: 640, duration: 0.3, ease: "power2.in" }, 4.7);
+      tl.to("#d-pill", { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, 4.8);
+
+      // Saved: zoom back out under the screen change.
+      tl.to("#d-row", { opacity: 0, duration: 0.25, ease: "power2.in" }, 5.0);
+      tl.to("#d-screen", { filter: "blur(0px)", duration: 0.3 }, 5.0);
+      swap(shots[0], shots[1], 5.1);
+      tl.to("#d-phone", { scale: 1, y: 0, duration: 0.8, ease: "power2.inOut" }, 5.0);
+      labelIn(3, 5.7);
+      labelOut(3, 7.6);
+
+      // Back home: a green swoosh carries the phone to the map.
+      const sp = document.querySelector("#d-stroke-path");
+      const L = sp.getTotalLength();
+      tl.fromTo(sp, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.inOut" }, 7.7);
+      tl.to("#d-phone", { scale: 0.9, duration: 0.3, ease: "power2.in" }, 7.7);
+      swap(shots[1], shots[2], 8.0);
+      tl.to("#d-phone", { scale: 1, duration: 0.5, ease: "expo.out" }, 8.05);
+      tl.to(sp, { attr: { "stroke-dashoffset": -L }, duration: 0.6, ease: "power2.inOut" }, 8.3);
+      labelIn(4, 8.7);
+      labelOut(4, 10.3);
+
+      // Which zone needs a visit: punch into Z-04, ring it.
+      tl.to("#d-phone", { scale: 2.6, x: -96, y: -13, transformOrigin: "296px 468px", duration: 0.9, ease: "power2.inOut" }, 10.4);
+      tl.to("#d-glow", { opacity: 0, duration: 0.6 }, 10.4);
+      tl.fromTo("#d-pill2", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 10.7);
+      tl.fromTo("#d-zring", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 11.15);
+
+      // Out: a green colour flood into the evidence panel.
+      tl.to("#d-pill2", { opacity: 0, duration: 0.2 }, 12.95);
+      tl.fromTo("#d-flood", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.6, ease: "power2.inOut" }, 13.05);
+
+      window.__timelines["concept2"] = tl;
+    })();
+  </script>
+</template>
