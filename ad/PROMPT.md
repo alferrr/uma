@@ -10,16 +10,17 @@ Build a **90-second, 1920×1080, 30 fps** motion-graphics video pitch for **Uma*
 
 ## Hard rules (from the rubric)
 
-1. **Run time 90 s**, never over 2:00.
-2. **Six beats in this order and at these times**, each driven by one narrated line:
+1. **Run time about 100 s** (rubric target 90 s, hard stop 2:00). Every beat is as short as its words allow.
+2. **Seven beats in this order and at these times**, each driven by one narrated line:
    | Time | Beat | Must show |
    |---|---|---|
    | 0:00–0:12 | Hook | One image and one line: Tito Roel's big plot and the zone that dries out. **No logo, no statistic.** |
    | 0:12–0:30 | Point of View | **Animated stick figure of Tito Roel** acting out User → Need → Insight (see below). The POV sentence runs as one short line at the bottom, one part at a time. |
    | 0:30–0:48 | Current routine | What the grower does today, in three steps, *shown* (not a list of course phases). |
    | 0:48–1:10 | Concept on the prototype | The real Uma screens. One critical step operated: scan the zone's QR → zone opens → tap a status → saved. The tapped status must match the real Saved screenshot ("Okay"). |
-   | 1:10–1:22 | Evidence | Tito's stick figure "says" one quotation or observation from the test, in a speech bubble, **with its date** in a pill. |
-   | 1:22–1:34 | Close | First the revision: *the grower wasn't sure what 'Just right' means, so we will revise the moisture labels to add a short hint under each one.* Then the ending: **"Uma. Your whole farm, in your pocket."** with the phone sliding into a pocket. No call to download or join. |
+   | 1:10–1:18 | Sensor | **The moisture sensor that checks the soil by itself** (see below). |
+   | 1:18–1:30 | Evidence | Tito's stick figure "says" one quotation or observation from the test, in a speech bubble, with the speaker and **today's date** in a pill, and a small note "Translated from Cebuano". The quote: *It's easy and the three buttons are clear. But does 'Okay' mean it doesn't need water yet?* |
+   | 1:30–1:42 | Close | First the revision, as one block of text: *In our test, the grower wasn't sure what 'Okay' means. We will revise the moisture labels to add a short hint under each one.* Then the ending: **"Uma. Your whole farm, in your pocket."** with the phone sliding into a pocket. No call to download or join. |
 3. **Claims**: no percentages, peso figures, adoption claims or national statistics. "Intended to"
    is allowed. The user is **Tito Roel**, a grower from Barangay Yati (the team confirmed the name; the rubric defaults to a coded name in voiceover, so the team must hold Tito's consent to be named and quoted), never "the Carolinian community".
 4. **Stick figure only, never a real person.** Tito Roel appears as a simple stick figure
@@ -33,9 +34,16 @@ Build a **90-second, 1920×1080, 30 fps** motion-graphics video pitch for **Uma*
 6. **No voice and no music in this render.** The voiceover is recorded later in ElevenLabs to
    the script below (rubric: no music under speech). Deliver the script with timings and an `.srt`
    so captions can be added on YouTube or burned in after the voice exists.
-7. The POV sentence and the evidence quote and date are **composition variables**, so the team can
-   paste their real text without touching the animation. Anything still a placeholder reads
-   `[ … ]` on screen so it can't ship by accident.
+7. The POV sentence, the evidence quote and date, and the revision line are **composition
+   variables**, so the team can change the words without touching the animation. No brackets on
+   screen: the POV lines are a draft from `product.md` and stay editable.
+8. **No dead air at the seams.** Something is always moving on screen. A figure is already
+   moving on the first frame of its scene (no empty stage while a character walks in from off
+   screen: start the walk 0.15 s into the scene). Each seam is one smooth hand-over, a colour flood
+   or iris that finishes right as the next scene's first element begins, never a small dot that
+   grows from a corner, and never a blank white or green gap longer than 0.25 s.
+9. **No label above a line of text** (no small uppercase eyebrows like "THE USER" or "NEXT, WE
+   REVISE"). The picture and the progress dots carry that job.
 
 ## Stick figure: Tito Roel (Point of View, Evidence)
 
@@ -52,6 +60,22 @@ he first stops.
   yellow. An empty record card (blank lines, empty boxes) slides in. Nothing is written down.
 - **Evidence (1:10–1:22)**: Tito stands on the green panel and gestures while a white speech
   bubble holds the quote, with a pill for the date.
+
+## Moisture sensor (1:10–1:18)
+
+Show the sensor from the product brief: a **capacitive soil-moisture probe** with a small
+controller box (ESP32) on top, pushed into the soil. Draw it as a clean cross-section: mint sky,
+brown soil with a green grass edge, a sprout above the ground.
+
+1. The probe drives down into the soil; a green LED on the box lights.
+2. A clock icon sweeps once (it reads **on a schedule, on its own**) while rings spread through the
+   soil around the probe tip and the soil darkens where it is wet.
+3. A reading card counts up to **54%** with the tag **"Sample data"** (the app's seeded sample reading;
+   the sensor link is not built yet, so nothing may claim it is live).
+4. Small dots travel along a dotted line, labelled "Bluetooth", to a phone showing the real zone
+   screen; a ring settles on the 54% there.
+5. One short line: "Checks the soil by itself." No other text.
+Enters from the concept's green flood and leaves into the evidence's green panel.
 
 ## Style (from `inspo.mp4`, see `STYLE.md`)
 
@@ -100,11 +124,11 @@ About 2.4 words a second, so each line fits its slot with room to breathe.
 | 0:51 | At the zone, the worker scans its QR code, and that zone opens. |
 | 0:57 | One tap says what they see: this one is okay. Saved, even with no signal. |
 | 1:04 | Back home, the owner sees which zone needs a visit today. |
-| 1:10 | When we tested it, here is what Tito said. |
-| 1:13 | *(the evidence quote, its speaker and date; say it is translated from Cebuano)* |
-| 1:22 | In our test, the grower wasn't sure what 'Just right' means. We will revise the moisture labels to add a short hint under each one. |
-| 1:31 | Uma. Your whole farm, in your pocket. |
-
+| 1:10 | A sensor in the soil is meant to check the moisture by itself, and send it to the phone. |
+| 1:18 | When we tested it, here is what we heard. |
+| 1:20 | *(the evidence quote, its speaker and date; say it is translated from Cebuano)* |
+| 1:31 | In our test, the grower wasn't sure what 'Okay' means. We will revise the moisture labels to add a short hint under each one. |
+| 1:41 | Uma. Your whole farm, in your pocket. |
 
 ## Done when
 
