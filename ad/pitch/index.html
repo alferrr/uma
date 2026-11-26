@@ -86,6 +86,28 @@
           );
           return t + 0.67 + st * (words.length - 1);
         },
+        // Stick figure (Tito Roel): returns the limb groups so a scene can pose and walk them.
+        man(host, o = {}) {
+          const c = o.ink || "#141414", hat = o.hat || "#16923F";
+          host.innerHTML =
+            '<svg viewBox="0 0 120 240" width="100%" height="100%" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible">' +
+            '<g class="m-bob"><g class="m-legL"><path d="M60 120L60 205"/></g><g class="m-legR"><path d="M60 120L60 205"/></g>' +
+            '<path d="M60 62V120"/><g class="m-armL"><path d="M60 76L60 142"/></g><g class="m-armR"><path d="M60 76L60 142"/></g>' +
+            '<g class="m-head"><circle cx="60" cy="40" r="19"/><path d="M36 28H84" stroke="' + hat + '"/><path d="M44 28Q60 4 76 28Z" fill="' + hat + '" stroke="none"/></g></g></svg>';
+          const q = (x) => host.querySelector(x);
+          const m = { bob: q(".m-bob"), legL: q(".m-legL"), legR: q(".m-legR"), armL: q(".m-armL"), armR: q(".m-armR"), head: q(".m-head") };
+          gsap.set([m.legL, m.legR], { svgOrigin: "60 120" });
+          gsap.set([m.armL, m.armR], { svgOrigin: "60 76" });
+          gsap.set(m.head, { svgOrigin: "60 62" });
+          return m;
+        },
+        walk(tl, m, t, dur, half = 8) {
+          const d = dur / half, o = { duration: d, ease: "sine.inOut", yoyo: true, repeat: half - 1 };
+          const sw = (el, a, b) => tl.fromTo(el, { rotation: a }, { rotation: b, ...o, immediateRender: false }, t);
+          sw(m.legL, -26, 26); sw(m.legR, 26, -26); sw(m.armL, 22, -22); sw(m.armR, -22, 22);
+          tl.fromTo(m.bob, { y: 0 }, { y: -6, duration: d / 2, ease: "sine.inOut", yoyo: true, repeat: half * 2 - 1, immediateRender: false }, t);
+          tl.to([m.legL, m.legR, m.armL, m.armR], { rotation: 0, duration: 0.25, ease: "power2.out" }, t + dur);
+        },
         out(tl, el, t, o = {}) {
           const words = el.querySelectorAll(".w");
           tl.to(
@@ -112,7 +134,7 @@
       <div id="pov" data-composition-id="pov" data-composition-src="compositions/pov.html"
         data-start="12" data-duration="18" data-track-index="0" data-track-kind="graphics"
         data-width="1920" data-height="1080"
-        data-variable-values='{"pov_user":"[Grower A, a small grower in Barangay Yati with a big plot and few hands,]","pov_need":"[needs to know which zones need a visit today,]","pov_insight":"[because plants dry out unnoticed when no one records the last check.]"}'></div>
+        data-variable-values='{"pov_user":"[Tito Roel, a small grower in Barangay Yati with a big plot and few hands,]","pov_need":"[needs to know which zones need a visit today,]","pov_insight":"[because plants dry out unnoticed when no one records the last check.]"}'></div>
       <div id="routine" data-composition-id="routine" data-composition-src="compositions/routine.html"
         data-start="30" data-duration="18" data-track-index="0" data-track-kind="graphics"
         data-width="1920" data-height="1080"></div>
@@ -120,11 +142,11 @@
         data-start="48" data-duration="22" data-track-index="0" data-track-kind="graphics"
         data-width="1920" data-height="1080"></div>
       <div id="evidence" data-composition-id="evidence" data-composition-src="compositions/evidence.html"
-        data-start="70" data-duration="15" data-track-index="0" data-track-kind="graphics"
+        data-start="70" data-duration="12" data-track-index="0" data-track-kind="graphics"
         data-width="1920" data-height="1080"
-        data-variable-values='{"evidence_quote":"[Paste the coded quotation or observation from the test]","evidence_source":"[Grower A] · [date of test]"}'></div>
+        data-variable-values='{"evidence_quote":"[Paste the coded quotation or observation from the test]","evidence_source":"Tito Roel · [date of test]"}'></div>
       <div id="close" data-composition-id="close" data-composition-src="compositions/close.html"
-        data-start="85" data-duration="5" data-track-index="0" data-track-kind="graphics"
+        data-start="82" data-duration="8" data-track-index="0" data-track-kind="graphics"
         data-width="1920" data-height="1080"
         data-variable-values='{"revision":"A native speaker reviews our Cebuano and Tagalog text."}'></div>
     </div>
