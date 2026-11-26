@@ -14,12 +14,11 @@
     #e-pill { height: 84px; border-radius: 42px; background: #fff; overflow: hidden; display: flex; align-items: center;
       justify-content: center; white-space: nowrap; padding: 0 44px; color: var(--green); font-size: 38px; font-weight: 600; }
     #e-pill-tx { display: inline-block; }
-    #e-white { position: absolute; left: 662px; top: 742px; width: 84px; height: 84px; margin: -42px 0 0 -42px;
-      border-radius: 50%; background: #fff; opacity: 0; }
+    #e-white { position: absolute; inset: 0; background: #fff; clip-path: circle(0px at 960px 540px); }
   </style>
   <div id="root" data-composition-id="evidence" data-width="1920" data-height="1080"
     data-composition-variables='[
-      {"id":"evidence_quote","type":"string","label":"Evidence: quote or observation","default":"It’s easy and the three buttons are clear. But does ‘Just right’ mean it doesn’t need water yet?"},
+      {"id":"evidence_quote","type":"string","label":"Evidence: quote or observation","default":"It’s easy and the three buttons are clear. But does ‘Okay’ mean it doesn’t need water yet?"},
       {"id":"evidence_source","type":"string","label":"Evidence: speaker and date","default":"Tito Roel · 26 Nov 2026"}
     ]'>
     <div id="e-kick">When we tested it, here is what we heard.</div>
@@ -58,14 +57,10 @@
       tl.fromTo("#e-pill", { width: 84, opacity: 0 }, { width: pillW, opacity: 1, duration: 0.6, ease: "expo.out" }, 4.6);
       tl.fromTo("#e-pill-tx", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 4.9);
 
-      // Out: the bubble leaves, the pill collapses to a dot, the dot grows to white.
-      UMA.out(tl, quote, 9.9, { stagger: 0.012 });
-      tl.to("#e-bubble", { opacity: 0, scale: 0.9, duration: 0.3, ease: "power2.in" }, 10.2);
-      tl.to(["#e-kick", "#e-man", "#e-ground"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 10.2);
-      tl.to("#e-pill-tx", { opacity: 0, duration: 0.15 }, 10.3);
-      tl.to("#e-pill", { width: 84, padding: 0, duration: 0.4, ease: "power3.inOut" }, 10.35);
-      tl.set("#e-white", { opacity: 1 }, 10.75);
-      tl.to("#e-white", { scale: 30, duration: 0.7, ease: "power3.in" }, 10.75);
+      // Out: the bubble leaves and a white iris opens from the centre, landing as the close begins.
+      UMA.out(tl, quote, 10.2, { stagger: 0.012 });
+      tl.to(["#e-bubble", "#e-pill", "#e-kick", "#e-man", "#e-ground"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 10.3);
+      tl.fromTo("#e-white", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1250px at 960px 540px)", duration: 1.25, ease: "power2.inOut" }, 10.55);
 
       window.__timelines["evidence"] = tl;
     })();
