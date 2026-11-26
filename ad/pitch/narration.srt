@@ -47,17 +47,21 @@ One tap says what they see: this one is okay. Saved, even with no signal.
 Back home, the owner sees which zone needs a visit today.
 
 13
-00:01:10,300 --> 00:01:12,600
-When we tested it, here is what we heard.
+00:01:10,300 --> 00:01:17,300
+A sensor in the soil is meant to check the moisture by itself, and send it to the phone.
 
 14
-00:01:13,000 --> 00:01:21,600
-It’s easy and the three buttons are clear. But does ‘Just right’ mean it doesn’t need water yet? (Tito Roel, 26 Nov 2026, translated from Cebuano)
+00:01:18,300 --> 00:01:20,300
+When we tested it, here is what we heard.
 
 15
-00:01:22,500 --> 00:01:30,500
-In our test, the grower wasn’t sure what ‘Just right’ means. We will revise the moisture labels to add a short hint under each one.
+00:01:20,600 --> 00:01:28,800
+It’s easy and the three buttons are clear. But does ‘Okay’ mean it doesn’t need water yet? (Tito Roel, 26 Nov 2026, translated from Cebuano)
 
 16
-00:01:31,200 --> 00:01:33,800
+00:01:30,500 --> 00:01:39,500
+In our test, the grower wasn’t sure what ‘Okay’ means. We will revise the moisture labels to add a short hint under each one.
+
+17
+00:01:40,500 --> 00:01:43,000
 Uma. Your whole farm, in your pocket.
