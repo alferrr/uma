@@ -1,0 +1,66 @@
+PASTE THIS INTO ELEVENLABS (one paragraph per line; the blank lines are the pauses)
+===================================================================================
+
+Tito Roel tends a big plot in Barangay Yati, with only a few hands.
+
+Somewhere out there, a zone is drying out, and no one knows it yet.
+
+Our point of view:
+
+Tito Roel, a small grower in Barangay Yati with a big plot and few hands,
+
+needs to know which zones need a visit today,
+
+because plants dry out unnoticed when no one records the last check.
+
+Today, the routine looks like this.
+
+One: walk every zone, in the afternoon heat.
+
+Two: check each plant from memory.
+
+Three: nothing is written down, so a missed zone stays missed.
+
+So we made Uma.
+
+At the zone, the worker scans its QR code, and that zone opens.
+
+A sensor in the soil is meant to check the moisture by itself, and send it to the phone.
+
+One tap says what they see: this one is okay. Saved, even with no signal.
+
+Back home, the owner sees which zone needs a visit today.
+
+When we tested it, here is what we heard.
+
+It's easy and the three buttons are clear. But does "Just right" mean it doesn't need water yet? Translated from Cebuano.
+
+In our test, the grower wasn't sure what "Just right" means. We will revise the moisture labels to add a short hint under each one.
+
+Uma. Your whole farm, in your pocket.
+
+
+TIMING GUIDE (video is 1:44; start each line at these times)
+============================================================
+0:01  Tito Roel tends a big plot...
+0:06  Somewhere out there...
+0:12  Our point of view:
+0:13  ...a small grower in Barangay Yati...   (on screen 0:13-0:18)
+0:18  needs to know which zones...             (on screen 0:18-0:23)
+0:24  because plants dry out unnoticed...      (on screen 0:24-0:29)
+0:30  Today, the routine looks like this.
+0:33  One: walk every zone...
+0:38  Two: check each plant...
+0:43  Three: nothing is written down...
+0:48  So we made Uma.
+0:51  At the zone, the worker scans...
+0:58  A sensor in the soil...
+1:07  One tap says what they see...
+1:14  Back home, the owner sees...
+1:20  When we tested it...
+1:22  It's easy and the three buttons are clear...
+1:32  In our test, the grower wasn't sure...
+1:41  Uma. Your whole farm, in your pocket.
+
+Tips: one clear, calm voice, no music under it (rubric). Generate each line separately if you
+want exact timing, then place it at the time above. Captions: narration.srt has the same lines.
