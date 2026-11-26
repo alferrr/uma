@@ -14,23 +14,44 @@ Build a **90-second, 1920×1080, 30 fps** motion-graphics video pitch for **Uma*
 2. **Six beats in this order and at these times**, each driven by one narrated line:
    | Time | Beat | Must show |
    |---|---|---|
-   | 0:00–0:12 | Hook | One image and one line: the user and the step where they get stuck. **No logo, no statistic.** |
-   | 0:12–0:30 | Point of View | The team's POV sentence in full, split into User, Need and Insight. |
+   | 0:00–0:12 | Hook | One image and one line: Tito Roel's big plot and the zone that dries out. **No logo, no statistic.** |
+   | 0:12–0:30 | Point of View | **Animated stick figure of Tito Roel** acting out User → Need → Insight (see below). The POV sentence runs as one short line at the bottom, one part at a time. |
    | 0:30–0:48 | Current routine | What the grower does today, in three steps, *shown* (not a list of course phases). |
    | 0:48–1:10 | Concept on the prototype | The real Uma screens. One critical step operated: scan the zone's QR → zone opens → tap a status → saved. The tapped status must match the real Saved screenshot ("Okay"). |
-   | 1:10–1:25 | Evidence | One coded quotation or observation from the test, **with its date**, as a quote poster. |
-   | 1:25–1:30 | Close | What the team will revise: *a native speaker reviews the Cebuano and Tagalog text.* No call to download or join. |
+   | 1:10–1:22 | Evidence | Tito's stick figure "says" one quotation or observation from the test, in a speech bubble, **with its date** in a pill. |
+   | 1:22–1:30 | Close | First the revision: *a native speaker reviews the Cebuano and Tagalog text.* Then the ending: **"Uma. Your whole farm, in your pocket."** with the phone sliding into a pocket. No call to download or join. |
 3. **Claims**: no percentages, peso figures, adoption claims or national statistics. "Intended to"
-   is allowed. The user is the coded **Grower A** from Barangay Yati, never "the Carolinian community".
-4. **No people on screen**: no character, no hands, no faces, no stock farmers. Pure motion
-   graphics plus the prototype's real screenshots. A pointer dot may stand in for a tap.
+   is allowed. The user is **Tito Roel**, a grower from Barangay Yati (the team confirmed the name; the rubric defaults to a coded name in voiceover, so the team must hold Tito's consent to be named and quoted), never "the Carolinian community".
+4. **Stick figure only, never a real person.** Tito Roel appears as a simple stick figure
+   (round head, line body, straw hat) in the Point of View and Evidence beats only. No faces, no
+   hands, no photos, no stock farmers. Everything else is motion graphics plus the prototype's
+   real screenshots. A pointer dot stands in for a tap.
 5. **On-screen text is one line at a time**, held long enough to read aloud. No paragraph cards.
+5b. **Not a wall of text.** Every beat carries its idea in a picture first (a field, a figure, a
+   thought bubble, a phone) and the words support it. Text is never more than one short line or
+   one speech bubble on screen at a time.
 6. **No voice and no music in this render.** The voiceover is recorded later in ElevenLabs to
    the script below (rubric: no music under speech). Deliver the script with timings and an `.srt`
    so captions can be added on YouTube or burned in after the voice exists.
 7. The POV sentence and the evidence quote and date are **composition variables**, so the team can
    paste their real text without touching the animation. Anything still a placeholder reads
    `[ … ]` on screen so it can't ship by accident.
+
+## Stick figure: Tito Roel (Point of View, Evidence)
+
+One reusable SVG figure: 7 px round-cap strokes, near-black on light grounds and white on
+green, a green straw hat. Animated with GSAP: leg and arm swing while walking, a body bob, a
+raised arm to wave or point. No face. A small "Tito Roel" name pill appears over him once, when
+he first stops.
+
+- **User (0:12–0:18)**: Tito walks in from the left along a long row of crop sprouts. One small
+  figure, a big plot: that is "few hands".
+- **Need (0:18–0:24)**: he stops, raises a hand against the sun (orange sun with slowly turning
+  rays). A thought bubble opens with six mini zone tiles; one tile gets an orange ring and a "?".
+- **Insight (0:24–0:29)**: he walks on, right past one sprout that slowly droops and turns
+  yellow. An empty record card (blank lines, empty boxes) slides in. Nothing is written down.
+- **Evidence (1:10–1:22)**: Tito stands on the green panel and gestures while a white speech
+  bubble holds the quote, with a pill for the date.
 
 ## Style (from `inspo.mp4`, see `STYLE.md`)
 
@@ -43,7 +64,8 @@ Build a **90-second, 1920×1080, 30 fps** motion-graphics video pitch for **Uma*
 - **Swoosh**: a thick green stroke sweeps across carrying a crop of the screen.
 - **Focus pull**: one element lifts and sharpens, the rest blur; a pointer dot taps it.
 - **CTA-style morph**: a pill collapses into its arrow circle, which grows to fill the frame.
-- **End**: a dot draws into the logo ring, centred and small.
+- **End**: a dot draws into the logo ring, the ring moves up beside a typed-in "Uma", and
+  "Your whole farm, in your pocket." pops word by word as the real map phone slides into a pocket.
 - Easing: ease-out (`power3.out`) on entrances, ease-in on exits, ease-in-out on morphs. No
   overshoot or wobble. Cuts land when a motion finishes; no hard cuts mid-move.
 - Mint wash (`#EAF6EE` → white) behind type scenes, white elsewhere, full green for panels.
@@ -66,10 +88,10 @@ About 2.4 words a second, so each line fits its slot with room to breathe.
 
 | Time | Line |
 |---|---|
-| 0:01 | Grower A tends a big plot in Barangay Yati, with only a few hands. |
+| 0:01 | Tito Roel tends a big plot in Barangay Yati, with only a few hands. |
 | 0:06 | Somewhere out there, a zone is drying out, and no one knows it yet. |
 | 0:12 | Our point of view: |
-| 0:14 | *(the POV sentence, in full)* |
+| 0:14 | *(the POV sentence, in full, about 5 s per part: user, need, insight)* |
 | 0:30 | Today, the routine looks like this. |
 | 0:33 | One: walk every zone, in the afternoon heat. |
 | 0:38 | Two: check each plant from memory. |
@@ -78,9 +100,10 @@ About 2.4 words a second, so each line fits its slot with room to breathe.
 | 0:51 | At the zone, the worker scans its QR code, and that zone opens. |
 | 0:57 | One tap says what they see: this one is okay. Saved, even with no signal. |
 | 1:04 | Back home, the owner sees which zone needs a visit today. |
-| 1:10 | When we tested it, here is what we heard. |
-| 1:13 | *(the evidence quote, its speaker code and date)* |
-| 1:25 | Next, a native speaker reviews our Cebuano and Tagalog text. |
+| 1:10 | When we tested it, here is what Tito said. |
+| 1:13 | *(the evidence quote, its speaker and date)* |
+| 1:23 | Next, a native speaker reviews our Cebuano and Tagalog text. |
+| 1:27 | Uma. Your whole farm, in your pocket. |
 
 ## Done when
 
