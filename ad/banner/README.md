@@ -23,3 +23,21 @@
 
 Content follows the second explainer (`../CLAIMS2.md`); the moisture value shown in a
 screen is labelled "Sample data".
+
+# Uma solution poster (Gallery Walk)
+
+- **Print file:** `poster-600x1500.pdf`, one page, **600 × 1500 mm**, Outfit Regular and Bold embedded.
+  Grommets in all four corners (faint guide circles 20 mm in); all text sits 50 mm inside the edge.
+- **Digital copy:** `poster-600x1500.png`, 3544 × 8859 px (150 dpi at print size).
+- **Source:** `poster.html`; the prompt it follows is `POSTER_PROMPT.md` (rubric:
+  `../_ref/UMAHAN_Solution_Poster.docx`). Re-export from this folder:
+  ```
+  C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  "$C" --headless=new --no-pdf-header-footer --allow-file-access-from-files --virtual-time-budget=8000 \
+    --print-to-pdf="$PWD/poster-600x1500.pdf" "file://$PWD/poster.html"
+  "$C" --headless=new --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=8000 \
+    --force-device-scale-factor=1.5625 --window-size=2268,5670 \
+    --screenshot="$PWD/poster-600x1500.png" "file://$PWD/poster.html"
+  ```
+- **Still to fill before print:** team name, team names and roles, the feedback-form QR, and the
+  official SDG 2 icon (download it from the UN; do not redraw it). Each is a dashed slot.
