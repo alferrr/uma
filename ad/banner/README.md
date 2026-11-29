@@ -39,5 +39,5 @@ screen is labelled "Sample data".
     --force-device-scale-factor=1.5625 --window-size=2268,5670 \
     --screenshot="$PWD/poster-600x1500.png" "file://$PWD/poster.html"
   ```
-- **Still to fill before print:** team name, team names and roles, the feedback-form QR, and the
+- **Still to fill before print:** team member names and roles, the feedback-form QR, and the
   official SDG 2 icon (download it from the UN; do not redraw it). Each is a dashed slot.

@@ -14,12 +14,13 @@ grids, no emoji, no glow, no drop-shadow stacks, no "AI" filler phrases.
 
 1. **Artboard 600 × 1500 mm** from the start. Grommets in the four corners: keep every element at
    least 45 mm inside the edge (2.5 cm inside a grommet line ~20 mm in). Draw faint grommet guides.
-2. **Type**: Outfit only, **two weights (400 and 700)**. Body text at least **10 mm (28 pt)**;
-   headlines at least **25.4 mm (72 pt)**. Team names may be smaller.
+2. **Type**: Outfit only, **two weights (400 and 700)**. The team found 10 mm too small, so body
+   text is **16 mm (~45 pt)**, steps 17 mm, the POV and quote 19 mm, the title 50 mm. Nothing
+   under 9 mm. Bands flow top to bottom with even spacing instead of fixed positions.
 3. **Palette**: a white ground, near-black text `#141414`, and **one accent, Uma green `#16923F`**.
    No orange on the poster (it is the app's selected-state colour, not a second accent).
 4. **Read downward, one idea per band, in this order** (do not open with the product name):
-   1. **Masthead** (small): UMAHAN course mark, team name, concept title in ≤ 4 words: *Every zone, checked.*
+   1. **Masthead** (small): UMAHAN course mark, team name **besTrades**, concept title in ≤ 4 words: *Every zone, checked.*
    2. **User**: Tito Roel · Barangay Yati, Cebu City · plant grower. One line on the day:
       *Walks every zone in the afternoon heat, with only a few hands.* A labelled stick-figure
       illustration (the same Tito as the video), never a photo.
@@ -58,7 +59,7 @@ band with the white wave on its top edge; one faint green ribbon as decoration.
 
 ## Placeholders (until the team sends them)
 
-Team name, member names and roles, and the feedback-form link (and video link) are drawn as
+Member names and roles, the feedback-form link (and video link) are drawn as
 dashed, labelled slots so they cannot print by accident unnoticed.
 
 ## Done when
