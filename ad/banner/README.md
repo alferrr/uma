@@ -39,5 +39,13 @@ screen is labelled "Sample data".
     --force-device-scale-factor=1.5625 --window-size=2268,5670 \
     --screenshot="$PWD/poster-600x1500.png" "file://$PWD/poster.html"
   ```
-- **Still to fill before print:** team member names and roles, the feedback-form QR, and the
+- **Still to fill before print:** the feedback-form QR and the
   official SDG 2 icon (download it from the UN; do not redraw it). Each is a dashed slot.
+
+# Uma solution banner, horizontal 6 × 3 ft (18 sq ft)
+
+- **Print file:** `banner-6x3ft.pdf`, one page, **1828.8 × 914.4 mm** (72 × 36 in). Grommets in the
+  four corners (guide circles 25 mm in); all text 60 mm inside the edge.
+- **Digital copy:** `banner-6x3ft.png`, 10800 × 5400 px (150 dpi at print size).
+- **Source:** `banner-6x3ft.html`. Export like the poster, with `--window-size=6912,3456`.
+- **Still to fill before print:** the feedback-form QR and the official SDG 2 icon (dashed slots).

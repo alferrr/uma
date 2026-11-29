@@ -67,3 +67,17 @@ dashed, labelled slots so they cannot print by accident unnoticed.
 At 25% zoom the concept title and the before/after still lead; every text box is inside the
 safe area; no text under 10 mm except the team line; the PDF is 600 × 1500 mm and the PNG is
 3543 × 8858 px.
+
+## Horizontal variant: standard 6 × 3 ft banner (18 sq ft)
+
+`banner-6x3ft.html`, 1828.8 × 914.4 mm, same blocks and system, read **left to right** in three
+columns: (1) masthead, user, Point of View, How Might We; (2) the before-and-after on a
+full-height green band with a white wave on its left edge, the visual centre; (3) prototype,
+evidence, SDG, team and QR. Type is about 30% larger than the vertical poster (body 20 mm, steps
+24 mm, title 82 mm). Grommets in the four corners; all text 60 mm in. Course mark reads
+**besTrades · GE-FEL ESUR 2026**. The rubric's format is a 60 × 150 cm vertical banner, so use
+this only if the instructor allows it.
+
+Team: Alfer Mercado (Technical Lead and Developer), Eurissa Fuertes (Project Manager), Abraham
+Rodriguez (Supply Coordinator), Jenina Bontilao (Content Writer), Pia Letran (Documentation),
+Ashley Borgonia (Video Producer).
