@@ -42,10 +42,11 @@ screen is labelled "Sample data".
 - **Still to fill before print:** the feedback-form QR and the
   official SDG 2 icon (download it from the UN; do not redraw it). Each is a dashed slot.
 
-# Uma solution banner, horizontal 6 × 3 ft (18 sq ft)
+# Uma solution banner, vertical 3 × 6 ft (18 sq ft)
 
-- **Print file:** `banner-6x3ft.pdf`, one page, **1828.8 × 914.4 mm** (72 × 36 in). Grommets in the
-  four corners (guide circles 25 mm in); all text 60 mm inside the edge.
-- **Digital copy:** `banner-6x3ft.png`, 10800 × 5400 px (150 dpi at print size).
-- **Source:** `banner-6x3ft.html`. Export like the poster, with `--window-size=6912,3456`.
+- **Print file:** `banner-3x6ft.pdf`, one page, **914.4 × 1828.8 mm** (36 × 72 in). Grommets in the
+  four corners; all text 65 mm inside the edge.
+- **Digital copy:** `banner-3x6ft.png`, 5400 × 10800 px (150 dpi at print size).
+- **Source:** `banner-3x6ft.html`, the poster layout zoomed 1.3×. Export like the poster, with
+  `--window-size=3456,6912`.
 - **Still to fill before print:** the feedback-form QR and the official SDG 2 icon (dashed slots).

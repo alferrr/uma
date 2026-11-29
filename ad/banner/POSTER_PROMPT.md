@@ -68,15 +68,13 @@ At 25% zoom the concept title and the before/after still lead; every text box is
 safe area; no text under 10 mm except the team line; the PDF is 600 × 1500 mm and the PNG is
 3543 × 8858 px.
 
-## Horizontal variant: standard 6 × 3 ft banner (18 sq ft)
+## Vertical 3 × 6 ft banner (18 sq ft)
 
-`banner-6x3ft.html`, 1828.8 × 914.4 mm, same blocks and system, read **left to right** in three
-columns: (1) masthead, user, Point of View, How Might We; (2) the before-and-after on a
-full-height green band with a white wave on its left edge, the visual centre; (3) prototype,
-evidence, SDG, team and QR. Type is about 30% larger than the vertical poster (body 20 mm, steps
-24 mm, title 82 mm). Grommets in the four corners; all text 60 mm in. Course mark reads
-**besTrades · GE-FEL ESUR 2026**. The rubric's format is a 60 × 150 cm vertical banner, so use
-this only if the instructor allows it.
+`banner-3x6ft.html`, 914.4 × 1828.8 mm (36 × 72 in), read top to bottom exactly like the poster:
+it is the poster layout on a 703.4 × 1406.8 mm canvas zoomed 1.3×, so every size is 1.3× the
+poster's (body ~21 mm, title 65 mm) and text stays 65 mm inside the edge. Grommets in the four
+corners. Course mark reads **besTrades · GE-FEL ESUR 2026**. The rubric's size is 60 × 150 cm, so
+use this only if the instructor allows 18 sq ft.
 
 Team: Alfer Mercado (Technical Lead and Developer), Eurissa Fuertes (Project Manager), Abraham
 Rodriguez (Supply Coordinator), Jenina Bontilao (Content Writer), Pia Letran (Documentation),
