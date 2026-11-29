@@ -32,7 +32,6 @@
   .mast { display: flex; align-items: center; justify-content: space-between; }
   .course { display: flex; align-items: center; gap: 5mm; font-size: 13mm; font-weight: 700; letter-spacing: .4mm; }
   .course img { width: 19mm; height: 19mm; }
-  .team-name { font-size: 13mm; font-weight: 700; }
   .title { margin-top: 10mm; font-size: 50mm; font-weight: 700; letter-spacing: -1.8mm; line-height: 1; }
 
   /* 2. User */
@@ -92,7 +91,7 @@
   /* 9. Team and QR */
   .foot { display: grid; grid-template-columns: 1fr 96mm; gap: 12mm; align-items: end;
     border-top: .4mm solid var(--rule); padding-top: 9mm; }
-  .foot .team { height: 50mm; justify-content: flex-start; padding: 0 12mm; font-size: 11mm; }
+  .foot .team { font-size: 11mm; line-height: 1.3; }
   .foot .qrw { text-align: center; }
   .foot .qrw .slot { width: 50mm; height: 50mm; margin: 0 auto 3mm; }
   .foot .qrw .lbl { font-size: 13mm; font-weight: 700; white-space: nowrap; }
@@ -113,8 +112,7 @@
   <!-- 1. Masthead: small. Course mark, team, concept title (≤ 4 words). -->
   <div>
   <div class="mast">
-    <div class="course"><img src="../assets/brand/uma-logo.svg" alt="Uma sprout mark">UMAHAN · GE-FEL ESUR 2026</div>
-    <div class="team-name">Team besTrades</div>
+    <div class="course"><img src="../assets/brand/uma-logo.svg" alt="Uma sprout mark">besTrades · GE-FEL ESUR 2026</div>
   </div>
   <div class="title">Every zone, <span class="g">checked.</span></div>
   </div>
@@ -200,7 +198,12 @@
 
   <!-- 9. Team and QR. -->
   <div class="foot">
-    <div class="slot team">Team: names and roles</div>
+    <p class="team"><b>Alfer Mercado</b> · Technical Lead and Developer<br>
+        <b>Eurissa Fuertes</b> · Project Manager<br>
+        <b>Abraham Rodriguez</b> · Supply Coordinator<br>
+        <b>Jenina Bontilao</b> · Content Writer<br>
+        <b>Pia Letran</b> · Documentation<br>
+        <b>Ashley Borgonia</b> · Video Producer</p>
     <div class="qrw"><div class="slot">Feedback<br>form QR</div><div class="lbl">Give feedback</div></div>
   </div>
   </div>
