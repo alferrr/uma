@@ -17,80 +17,85 @@
   .poster { position: relative; width: 600mm; height: 1500mm; overflow: hidden; background: #fff;
     font-family: Outfit, sans-serif; color: var(--text); font-weight: 400; }
   /* Grommets sit ~20 mm in; everything readable stays 50 mm in (2.5 cm+ inside the grommet line). */
-  .safe { position: absolute; left: 50mm; right: 50mm; }
 
-  /* Body text never below 10 mm (28 pt). */
-  p { margin: 0; }
-  .body { font-size: 11.5mm; line-height: 1.3; }
+  /* Read at two metres: body 16 mm (~45 pt), headlines 28 mm and up. */
+  p { margin: 0; text-wrap: pretty; }
+  .body { font-size: 16mm; line-height: 1.28; }
   b, .b { font-weight: 700; }
   .g { color: var(--green); }
 
+  /* One column, bands spaced evenly from top margin to bottom margin. */
+  .flow { position: absolute; left: 50mm; right: 50mm; top: 48mm; bottom: 48mm;
+    display: flex; flex-direction: column; justify-content: space-between; }
+
   /* 1. Masthead */
-  .mast { top: 50mm; display: flex; align-items: center; justify-content: space-between; }
-  .course { display: flex; align-items: center; gap: 5mm; font-size: 10mm; font-weight: 700; letter-spacing: .6mm; }
-  .course img { width: 16mm; height: 16mm; }
-  .title { top: 76mm; font-size: 34mm; font-weight: 700; letter-spacing: -1.2mm; line-height: 1; }
+  .mast { display: flex; align-items: center; justify-content: space-between; }
+  .course { display: flex; align-items: center; gap: 5mm; font-size: 13mm; font-weight: 700; letter-spacing: .4mm; }
+  .course img { width: 19mm; height: 19mm; }
+  .team-name { font-size: 13mm; font-weight: 700; }
+  .title { margin-top: 10mm; font-size: 50mm; font-weight: 700; letter-spacing: -1.8mm; line-height: 1; }
 
   /* 2. User */
-  .user { top: 135mm; display: grid; grid-template-columns: 70mm 1fr; gap: 14mm; align-items: end;
-    padding-top: 10mm; border-top: .6mm solid var(--text); }
-  .user .fig { position: relative; height: 112mm; }
-  .user .fig svg { position: absolute; left: 0; bottom: 8mm; width: 70mm; height: 104mm; }
-  .user .fig .lbl { position: absolute; left: 0; bottom: 0; font-size: 7mm; color: var(--muted); }
-  .user .name { font-size: 18mm; font-weight: 700; letter-spacing: -.5mm; line-height: 1.05; }
-  .user .where { margin: 2mm 0 6mm; }
+  .user { display: grid; grid-template-columns: 74mm 1fr; gap: 14mm; align-items: end;
+    padding-top: 12mm; border-top: .7mm solid var(--text); }
+  .user .fig { position: relative; height: 118mm; }
+  .user .fig svg { position: absolute; left: 0; bottom: 11mm; width: 74mm; height: 107mm; }
+  .user .fig .lbl { position: absolute; left: 0; bottom: 0; font-size: 9mm; color: var(--muted); }
+  .user .name { font-size: 28mm; font-weight: 700; letter-spacing: -.8mm; line-height: 1; }
+  .user .where { margin: 3mm 0 5mm; color: var(--muted); }
 
   /* 3. Point of view, 4. How might we */
-  .pov { top: 272mm; font-size: 14mm; line-height: 1.28; }
-  .hmw { top: 392mm; display: grid; grid-template-columns: 20mm 1fr; gap: 4mm; font-size: 14mm; line-height: 1.25; font-weight: 700; }
-  .hmw .star { font-size: 20mm; line-height: .9; color: var(--green); }
+  .pov { font-size: 19mm; line-height: 1.26; }
+  .hmw p { text-wrap: balance; }
+  .hmw { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; font-size: 19mm; line-height: 1.22; font-weight: 700; }
+  .hmw .star { font-size: 26mm; line-height: .85; color: var(--green); }
 
-  /* 5. Before and after: the visual centre, on the full-bleed green band. */
-  .band { position: absolute; left: 0; right: 0; top: 485mm; height: 330mm; background: var(--green); }
+  /* 5. Before and after: the visual centre, a full-bleed green band. */
+  .band { position: relative; margin: 0 -50mm; padding: 50mm 50mm 34mm; background: var(--green); }
   .band .wave { position: absolute; left: 0; top: -1mm; width: 600mm; height: 34mm; }
-  .ba { position: absolute; left: 50mm; right: 50mm; top: 44mm; display: grid;
-    grid-template-columns: 1fr 1fr; column-gap: 20mm; }
-  .ba .h { font-size: 15mm; font-weight: 700; padding: 0 12mm 6mm; }
-  .ba .c { display: grid; grid-template-columns: 12mm 1fr; gap: 3mm; align-items: center;
-    min-height: 44mm; box-sizing: border-box; padding: 0 12mm; align-content: center; font-size: 13mm; line-height: 1.2; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18mm; }
+  .ba .h { font-size: 22mm; font-weight: 700; color: #fff; padding: 0 10mm 7mm; }
+  .ba .c { display: grid; grid-template-columns: 13mm 1fr; gap: 3mm; align-items: center;
+    min-height: 58mm; box-sizing: border-box; padding: 0 10mm; font-size: 17mm; line-height: 1.15; }
+  .ba .c span:last-child { text-wrap: balance; }
   .ba .c .n { font-weight: 700; }
   .ba .before { background: #fff; border-top: .4mm solid var(--rule); }
   .ba .before .n { color: var(--muted); }
   .ba .before.first { border-top: 0; border-radius: 8mm 8mm 0 0; }
   .ba .before.last { border-radius: 0 0 8mm 8mm; }
-  .ba .after { color: #fff; border-top: .4mm solid rgba(255,255,255,.4); }
+  .ba .after { color: #fff; border-top: .4mm solid rgba(255,255,255,.45); }
   .ba .after.first { border-top: 0; }
 
   /* 6. Prototype */
-  .proto { top: 850mm; display: grid; grid-template-columns: 118mm 1fr; gap: 0; align-items: center; height: 258mm; }
-  .phone { width: 112mm; padding: 4mm; border-radius: 19mm; background: #1B1B1A; }
-  .phone img { display: block; width: 100%; border-radius: 15mm; }
-  .callout { position: relative; padding-left: 42mm; }
-  .callout .leader { position: absolute; left: -12mm; top: 9mm; width: 48mm; border-top: .8mm solid var(--green); }
-  .callout .leader::before { content: ""; position: absolute; left: -3mm; top: -3.4mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--green); }
-  .callout .k { font-size: 11.5mm; color: var(--muted); }
-  .callout .crit { margin: 2mm 0 6mm; font-size: 19mm; font-weight: 700; letter-spacing: -.5mm; line-height: 1.05; }
+  .proto { display: grid; grid-template-columns: 110mm 1fr; align-items: center; }
+  .phone { width: 104mm; padding: 4mm; border-radius: 18mm; background: #1B1B1A; }
+  .phone img { display: block; width: 100%; border-radius: 14mm; }
+  .callout { position: relative; padding-left: 40mm; }
+  .callout .leader { position: absolute; left: -16mm; top: 12mm; width: 50mm; border-top: .9mm solid var(--green); }
+  .callout .leader::before { content: ""; position: absolute; left: -3.5mm; top: -3.9mm; width: 7mm; height: 7mm; border-radius: 50%; background: var(--green); }
+  .callout .k { font-size: 14mm; color: var(--muted); }
+  .callout .crit { margin: 2mm 0 6mm; font-size: 30mm; font-weight: 700; letter-spacing: -.8mm; line-height: 1; }
 
   /* 7. Evidence */
-  .ev { top: 1140mm; display: grid; grid-template-columns: 22mm 1fr; gap: 4mm; border-top: .6mm solid var(--text); padding-top: 12mm; }
-  .ev .mark { font-size: 40mm; font-weight: 700; line-height: .8; color: var(--green); }
-  .ev .q { font-size: 14mm; line-height: 1.25; font-weight: 700; }
-  .ev .src { margin-top: 5mm; font-size: 10mm; color: var(--muted); }
+  .ev { display: grid; grid-template-columns: 26mm 1fr; gap: 3mm; border-top: .7mm solid var(--text); padding-top: 12mm; }
+  .ev .mark { font-size: 50mm; font-weight: 700; line-height: .78; color: var(--green); }
+  .ev .q { font-size: 19mm; line-height: 1.22; font-weight: 700; }
+  .ev .src { margin-top: 5mm; font-size: 13mm; color: var(--muted); }
 
   /* 8. SDG */
-  .sdg { top: 1268mm; display: grid; grid-template-columns: 48mm 1fr; gap: 12mm; align-items: center; }
+  .sdg { display: grid; grid-template-columns: 54mm 1fr; gap: 12mm; align-items: center; }
   .slot { box-sizing: border-box; border: .6mm dashed #A6A6A1; border-radius: 3mm; color: var(--muted);
-    display: flex; align-items: center; justify-content: center; text-align: center; font-size: 6.5mm; line-height: 1.2; }
-  .sdg .slot { width: 48mm; height: 48mm; }
-  .sdg .body { font-size: 10.5mm; }
+    display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9mm; line-height: 1.2; padding: 3mm; }
+  .sdg .slot { width: 54mm; height: 54mm; }
+  .sdg .body { font-size: 15mm; }
 
   /* 9. Team and QR */
-  .foot { top: 1360mm; display: grid; grid-template-columns: 1fr 80mm; gap: 12mm; align-items: end;
-    border-top: .4mm solid var(--rule); padding-top: 8mm; }
-  .foot .team { height: 46mm; align-self: stretch; justify-content: flex-start; padding: 0 12mm; font-size: 7mm; }
+  .foot { display: grid; grid-template-columns: 1fr 96mm; gap: 12mm; align-items: end;
+    border-top: .4mm solid var(--rule); padding-top: 9mm; }
+  .foot .team { height: 50mm; justify-content: flex-start; padding: 0 12mm; font-size: 11mm; }
   .foot .qrw { text-align: center; }
-  .foot .qrw .slot { width: 46mm; height: 46mm; margin: 0 auto 2mm; }
-  .foot .qrw .lbl { font-size: 10mm; font-weight: 700; }
+  .foot .qrw .slot { width: 50mm; height: 50mm; margin: 0 auto 3mm; }
+  .foot .qrw .lbl { font-size: 13mm; font-weight: 700; white-space: nowrap; }
 
   /* Grommet guides (for the print shop; they sit under the grommets). */
   .grom { position: absolute; width: 10mm; height: 10mm; border: .4mm solid #D0D0CC; border-radius: 50%; }
@@ -104,15 +109,18 @@
   <div class="grom" style="left: 15mm; bottom: 15mm"></div>
   <div class="grom" style="right: 15mm; bottom: 15mm"></div>
 
+  <div class="flow">
   <!-- 1. Masthead: small. Course mark, team, concept title (≤ 4 words). -->
-  <div class="safe mast">
+  <div>
+  <div class="mast">
     <div class="course"><img src="../assets/brand/uma-logo.svg" alt="Uma sprout mark">UMAHAN · GE-FEL ESUR 2026</div>
-    <div class="slot" style="width: 120mm; height: 22mm; font-size: 7mm;">Team name</div>
+    <div class="team-name">Team besTrades</div>
   </div>
-  <div class="safe title">Every zone, <span class="g">checked.</span></div>
+  <div class="title">Every zone, <span class="g">checked.</span></div>
+  </div>
 
   <!-- 2. User: place, crop, name, one line on the day. Illustration, not a photo. -->
-  <div class="safe user">
+  <div class="user">
     <div class="fig">
       <svg viewBox="0 0 150 220" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 214H148" stroke="#16923F" stroke-opacity=".45" stroke-width="5"/>
@@ -137,11 +145,11 @@
   </div>
 
   <!-- 3. Point of view: the full sentence. -->
-  <p class="safe pov"><b class="g">Point of view.</b> <b>Tito Roel</b>, a small grower in Barangay Yati with a big plot and few hands,
+  <p class="pov"><b class="g">Point of view.</b> <b>Tito Roel</b>, a small grower in Barangay Yati with a big plot and few hands,
     <b>needs to know which zones need a visit today</b>, because plants dry out unnoticed when no one records the last check.</p>
 
   <!-- 4. How might we: the starred question. -->
-  <div class="safe hmw"><span class="star">★</span>
+  <div class="hmw"><span class="star">★</span>
     <p>How might we help Tito Roel know which zones need a visit today, without walking the whole plot in the heat?</p></div>
 
   <!-- 5. Before and after: the visual centre. -->
@@ -165,18 +173,18 @@
   </div>
 
   <!-- 6. Prototype: the real check-in screen, critical step labelled. -->
-  <div class="safe proto">
+  <div class="proto">
     <div class="phone"><img src="../assets/screens/checkin.png" alt="Uma Check-in screen: Okay, Needs water, Dead plants"></div>
     <div class="callout">
       <span class="leader"></span>
       <div class="k">The prototype · critical step</div>
       <div class="crit">Tap what you see.</div>
-      <p class="body">One tap: Okay, Needs water or Dead plants. It saves on the phone first, then syncs.</p>
+      <p class="body">Okay, Needs water or Dead plants. Saved on the phone, synced later.</p>
     </div>
   </div>
 
   <!-- 7. Evidence: one quotation from the formative test, dated. -->
-  <div class="safe ev">
+  <div class="ev">
     <span class="mark">“</span>
     <div>
       <p class="q">It’s easy and the three buttons are clear. But does ‘Just right’ mean it doesn’t need water yet?</p>
@@ -185,15 +193,16 @@
   </div>
 
   <!-- 8. SDG: one goal, official icon, mechanism line. -->
-  <div class="safe sdg">
+  <div class="sdg">
     <div class="slot">Official<br>SDG 2 icon</div>
-    <p class="body"><b>SDG 2, Zero Hunger.</b> Meant to catch a drying zone before its plants are lost: a food-loss step, not a yield increase. <b>Intended contribution.</b></p>
+    <p class="body"><b>SDG 2, Zero Hunger.</b> Meant to catch a drying zone before its plants are lost: a food-loss step. <b>Intended contribution.</b></p>
   </div>
 
   <!-- 9. Team and QR. -->
-  <div class="safe foot">
+  <div class="foot">
     <div class="slot team">Team: names and roles</div>
     <div class="qrw"><div class="slot">Feedback<br>form QR</div><div class="lbl">Give feedback</div></div>
+  </div>
   </div>
 
 </div>
