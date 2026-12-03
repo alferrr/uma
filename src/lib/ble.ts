@@ -8,13 +8,12 @@ import type { BleManager, Subscription } from 'react-native-ble-plx';
 
 import { addReading } from './db';
 import { supabase } from './supabase';
-import { nextDemoPercent } from './zones';
 
 // Must match SERVICE_UUID and CHAR_UUID in firmware/moisture_ble/moisture_ble.ino.
 const SERVICE = '7a1c0001-5d3e-4b8a-9f10-0a4b6c2d1e01';
 const CHAR = '7a1c0002-5d3e-4b8a-9f10-0a4b6c2d1e01';
 
-/** `reading` and `read` are Demo mode: taking one reading, and done. */
+/** `reading` and `read` are the simulator: taking one reading, and done. */
 export type SensorState =
   | 'off'
   | 'searching'
@@ -27,33 +26,51 @@ export type SensorState =
 /** Give up if the sensor has not connected by then. */
 const CONNECT_TIMEOUT_MS = 5000;
 
-const DEMO_KEY = 'uma.demoSensor';
-/** Demo mode (Profile): the sensor button makes a fake reading on the phone, no ESP32 needed. */
-export const isDemoSensor = () => localStorage.getItem(DEMO_KEY) === '1';
-export const setDemoSensor = (on: boolean) => localStorage.setItem(DEMO_KEY, on ? '1' : '0');
-
-const DEMO_LEVEL_KEY = 'uma.demoLevel';
-/** A fixed percent for demo readings, set from Profile; null means the usual drying-out values. */
-export function getDemoLevel(): number | null {
-  const v = localStorage.getItem(DEMO_LEVEL_KEY);
-  return v === null ? null : Number(v);
-}
-export const setDemoLevel = (percent: number | null) =>
-  percent === null
-    ? localStorage.removeItem(DEMO_LEVEL_KEY)
-    : localStorage.setItem(DEMO_LEVEL_KEY, String(Math.min(100, Math.max(0, percent))));
+const DEMO_CACHE_KEY = 'uma.demoLevel';
+/** How long to wait for the shared demo level before trying the real sensor. */
+const DEMO_FETCH_MS = 2000;
 
 /**
- * One fake reading after a 2.5-4 s wait, like a real sensor answering. Each is
- * lower than the zone's last one. Saved on the phone only, never uploaded.
+ * The shared simulator level (Profile, demo account only): 0-100, or null when
+ * the real sensor is used. The last value is kept so a phone with no signal
+ * still follows the demo.
  */
-function startDemo(zoneId: string, onState: (s: SensorState) => void) {
+export async function fetchDemoLevel(): Promise<number | null> {
+  const cached = localStorage.getItem(DEMO_CACHE_KEY);
+  const fallback = cached === null ? null : Number(cached);
+  if (!supabase) return fallback;
+  const query = supabase.from('demo_sensor').select('level').eq('id', true).maybeSingle();
+  const timeout = new Promise<null>((r) => setTimeout(() => r(null), DEMO_FETCH_MS));
+  const res = await Promise.race([query, timeout]).catch(() => null);
+  if (!res || res.error || !res.data) return fallback;
+  const level: number | null = res.data.level;
+  if (level === null) localStorage.removeItem(DEMO_CACHE_KEY);
+  else localStorage.setItem(DEMO_CACHE_KEY, String(level));
+  return level;
+}
+
+/** Set the shared level for every phone; null turns the simulator off. Returns false if refused. */
+export async function saveDemoLevel(level: number | null) {
+  if (!supabase) return false;
+  const { data, error } = await supabase
+    .from('demo_sensor')
+    .update({ level, updated_at: new Date().toISOString() })
+    .eq('id', true)
+    .select('level');
+  // RLS hides a refused update as zero rows, not an error.
+  if (error || !data?.length) return false;
+  if (level === null) localStorage.removeItem(DEMO_CACHE_KEY);
+  else localStorage.setItem(DEMO_CACHE_KEY, String(level));
+  return true;
+}
+
+/**
+ * One simulated reading after a 2.5-4 s wait, like a real sensor answering.
+ * Saved on the phone only, never uploaded, but shown as a sensor reading.
+ */
+function startDemo(zoneId: string, percent: number, onState: (s: SensorState) => void) {
   onState('reading');
   const timer = setTimeout(() => {
-    const key = `uma.demoLast.${zoneId}`;
-    const last = localStorage.getItem(key);
-    const percent = getDemoLevel() ?? nextDemoPercent(last === null ? null : Number(last));
-    localStorage.setItem(key, String(percent));
     addReading(zoneId, percent, true);
     onState('read');
   }, 2500 + Math.random() * 1500);
@@ -80,9 +97,27 @@ function save(zoneId: string, percent: number) {
   );
 }
 
-/** Find the sensor, connect and save each reading to the zone. Returns a stop function. */
+/**
+ * Take the zone's moisture: from the shared simulator when it is on, otherwise
+ * from the real sensor. Returns a stop function.
+ */
 export function startSensor(zoneId: string, onState: (s: SensorState) => void): () => void {
-  if (isDemoSensor()) return startDemo(zoneId, onState);
+  let stop: (() => void) | null = null;
+  let cancelled = false;
+  onState('searching');
+  fetchDemoLevel().then((level) => {
+    if (cancelled) return;
+    stop = level === null ? startBle(zoneId, onState) : startDemo(zoneId, level, onState);
+  });
+  return () => {
+    cancelled = true;
+    if (stop) stop();
+    else onState('off');
+  };
+}
+
+/** Find the sensor, connect and save each reading to the zone. Returns a stop function. */
+function startBle(zoneId: string, onState: (s: SensorState) => void): () => void {
   let m: BleManager;
   try {
     // Loaded here, not at the top: Expo Go has no Bluetooth module and would crash on import.

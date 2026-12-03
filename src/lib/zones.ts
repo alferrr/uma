@@ -28,12 +28,6 @@ export function moistureFromPercent(p: number): Moisture {
   return 'dry';
 }
 
-/** Demo moisture: the soil dries out, so each reading is 2-5% below the last, from 68% down to 12%. */
-export function nextDemoPercent(last: number | null, random = Math.random()) {
-  if (last === null) return 68;
-  return Math.max(12, Math.round(last - 2 - random * 3));
-}
-
 /** Zones that need a visit: never checked, dry, dead plants, or not checked in 24 h. */
 export function needsVisit(z: Zone) {
   if (z.status !== 'ok') return true;

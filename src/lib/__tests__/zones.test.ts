@@ -2,7 +2,6 @@ import { describe, expect, it } from '@jest/globals';
 
 import {
   byAttention,
-  nextDemoPercent,
   hoursSince,
   moistureFromPercent,
   needsVisit,
@@ -24,15 +23,6 @@ const zone = (over: Partial<Zone>): Zone => ({
   lastCheckedBy: null,
   reading: null,
   ...over,
-});
-
-describe('nextDemoPercent', () => {
-  it('starts at 68 and drops 2-5% each time, never below 12', () => {
-    expect(nextDemoPercent(null)).toBe(68);
-    expect(nextDemoPercent(68, 0)).toBe(66);
-    expect(nextDemoPercent(68, 1)).toBe(63);
-    expect(nextDemoPercent(13, 1)).toBe(12);
-  });
 });
 
 describe('moistureFromPercent', () => {
