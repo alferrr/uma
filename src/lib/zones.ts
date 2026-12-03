@@ -28,10 +28,10 @@ export function moistureFromPercent(p: number): Moisture {
   return 'dry';
 }
 
-/** Demo moisture: a slow 35-70% wave over 2 minutes, same as the ESP32 demo sketch. */
-export function demoPercent(ms: number) {
-  const t = Math.floor(ms / 1000) % 120;
-  return 35 + Math.floor(((t < 60 ? t : 120 - t) * 35) / 60);
+/** Demo moisture: the soil dries out, so each reading is 2-5% below the last, from 68% down to 12%. */
+export function nextDemoPercent(last: number | null, random = Math.random()) {
+  if (last === null) return 68;
+  return Math.max(12, Math.round(last - 2 - random * 3));
 }
 
 /** Zones that need a visit: never checked, dry, dead plants, or not checked in 24 h. */

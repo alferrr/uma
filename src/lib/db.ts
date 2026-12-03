@@ -316,15 +316,16 @@ const insertReading = (r: ReadingRow) =>
 /** Replace the local copy of recent sensor readings after a download. */
 export function replaceReadings(rows: ReadingRow[]) {
   db.withTransactionSync(() => {
-    db.runSync('DELETE FROM reading');
+    // Demo readings exist only on this phone, so a download must not wipe them.
+    db.runSync("DELETE FROM reading WHERE id NOT LIKE 'demo-%'");
     rows.forEach(insertReading);
   });
   emit();
 }
 
 /** A live reading from the Bluetooth sensor. The phone stamps the time: the sensor has no clock. */
-export function addReading(zoneId: string, percent: number): ReadingRow {
-  const row = { id: newId(), zone_id: zoneId, percent, read_at: new Date().toISOString(), sample: 0 };
+export function addReading(zoneId: string, percent: number, demo = false): ReadingRow {
+  const row = { id: (demo ? 'demo-' : '') + newId(), zone_id: zoneId, percent, read_at: new Date().toISOString(), sample: 0 };
   insertReading(row);
   emit();
   return row;

@@ -1,10 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CropTile, GreenStripes, ZoneAerial } from '@/components/art';
+import { FadeIn } from '@/components/FadeIn';
 import {
   ChevronLeft,
   DropIcon,
@@ -45,7 +46,7 @@ export default function ZoneDetails() {
     }
     stopSensor.current = startSensor(zone.id, (s) => {
       setSensor(s);
-      if (s === 'off' || s === 'unavailable') stopSensor.current = null;
+      if (s === 'off' || s === 'read' || s === 'unavailable') stopSensor.current = null;
       if (s === 'unavailable') Alert.alert(t.sensorUnavailable);
     });
   }
@@ -124,9 +125,14 @@ export default function ZoneDetails() {
               {zone.lastCheckedBy ? ` · ${t.byName(zone.lastCheckedBy)}` : ''}
             </Text>
           </View>
-          {zone.reading ? (
+          {sensor === 'reading' ? (
+            <FadeIn style={styles.reading} key="reading">
+              <ActivityIndicator color={colors.green} />
+              <Text style={styles.readingSource}>{t.sensorReading}</Text>
+            </FadeIn>
+          ) : zone.reading ? (
             // A sensor reading wins over the last finger test: it is newer and exact.
-            <View style={styles.reading}>
+            <FadeIn style={styles.reading} key={zone.reading.readAt}>
               <View style={styles.moisture}>
                 <DropIcon size={18} color={colors.green} />
                 <Text style={styles.moistureText}>
@@ -139,7 +145,7 @@ export default function ZoneDetails() {
                   ? t.sampleData
                   : `${t.sensor} · ${new Date(zone.reading.readAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`}
               </Text>
-            </View>
+            </FadeIn>
           ) : (
             zone.moisture && (
               <View style={styles.moisture}>
@@ -170,11 +176,14 @@ export default function ZoneDetails() {
           <Action
             icon={<DropIcon size={18} color={colors.green} />}
             label={
-              sensor === 'connected'
-                ? t.sensorLive
-                : sensor === 'searching'
-                  ? t.sensorSearching
-                  : t.sensorConnect
+              {
+                off: t.sensorConnect,
+                searching: t.sensorSearching,
+                connected: t.sensorLive,
+                reading: t.sensorReading,
+                read: t.sensorReadAgain,
+                unavailable: t.sensorConnect,
+              }[sensor]
             }
             color={colors.green}
             onPress={toggleSensor}

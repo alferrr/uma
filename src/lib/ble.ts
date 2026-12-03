@@ -8,27 +8,36 @@ import type { BleManager, Subscription } from 'react-native-ble-plx';
 
 import { addReading } from './db';
 import { supabase } from './supabase';
-import { demoPercent } from './zones';
+import { nextDemoPercent } from './zones';
 
 // Must match SERVICE_UUID and CHAR_UUID in firmware/moisture_ble/moisture_ble.ino.
 const SERVICE = '7a1c0001-5d3e-4b8a-9f10-0a4b6c2d1e01';
 const CHAR = '7a1c0002-5d3e-4b8a-9f10-0a4b6c2d1e01';
 
-export type SensorState = 'off' | 'searching' | 'connected' | 'unavailable';
+/** `reading` and `read` are Demo mode: taking one reading, and done. */
+export type SensorState = 'off' | 'searching' | 'connected' | 'reading' | 'read' | 'unavailable';
 
 const DEMO_KEY = 'uma.demoSensor';
-/** Demo mode (Profile): Connect sensor makes fake readings on the phone, no ESP32 needed. */
+/** Demo mode (Profile): the sensor button makes a fake reading on the phone, no ESP32 needed. */
 export const isDemoSensor = () => localStorage.getItem(DEMO_KEY) === '1';
 export const setDemoSensor = (on: boolean) => localStorage.setItem(DEMO_KEY, on ? '1' : '0');
 
-/** Fake readings every 5 s, saved on the phone only so they never reach the server. */
+/**
+ * One fake reading after a 2.5-4 s wait, like a real sensor answering. Each is
+ * lower than the zone's last one. Saved on the phone only, never uploaded.
+ */
 function startDemo(zoneId: string, onState: (s: SensorState) => void) {
-  const tick = () => addReading(zoneId, demoPercent(Date.now()));
-  tick();
-  const timer = setInterval(tick, 5000);
-  onState('connected');
+  onState('reading');
+  const timer = setTimeout(() => {
+    const key = `uma.demoLast.${zoneId}`;
+    const last = localStorage.getItem(key);
+    const percent = nextDemoPercent(last === null ? null : Number(last));
+    localStorage.setItem(key, String(percent));
+    addReading(zoneId, percent, true);
+    onState('read');
+  }, 2500 + Math.random() * 1500);
   return () => {
-    clearInterval(timer);
+    clearTimeout(timer);
     onState('off');
   };
 }
