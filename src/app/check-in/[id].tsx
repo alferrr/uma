@@ -38,6 +38,9 @@ const MOISTURES: { value: Moisture; icon: (c: string) => ReactNode }[] = [
   { value: 'dry', icon: (c) => <ClockIcon color={c} size={22} /> },
 ];
 
+// A reading this recent was taken on this visit, so it decides the moisture.
+const SENSOR_FRESH_MS = 30 * 60 * 1000;
+
 /** Screen 9 · Check-in */
 export default function CheckIn() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -47,11 +50,12 @@ export default function CheckIn() {
 
   const [status, setStatus] = useState<CheckInStatus | null>(null);
   const [dead, setDead] = useState(1);
-  // The sensor's latest reading fills in moisture; tapping a tile overrides it.
-  const sensorLevel = zone?.reading ? moistureFromPercent(zone.reading.percent) : null;
+  // A fresh sensor reading sets moisture and locks the other tiles; without one, the worker picks.
+  const [openedAt] = useState(Date.now);
+  const fresh = !!zone?.reading && openedAt - Date.parse(zone.reading.readAt) < SENSOR_FRESH_MS;
+  const sensorLevel = fresh ? moistureFromPercent(zone!.reading!.percent) : null;
   const [picked, setPicked] = useState<Moisture | null>(null);
-  const moisture = picked ?? sensorLevel;
-  const setMoisture = setPicked;
+  const moisture = sensorLevel ?? picked;
 
   if (!zone) return null;
 
@@ -66,7 +70,7 @@ export default function CheckIn() {
       status,
       dead_count: status === 'dead' ? dead : 0,
       moisture,
-      source: sensorLevel !== null && moisture === sensorLevel ? 'sensor' : 'finger',
+      source: sensorLevel !== null ? 'sensor' : 'finger',
     });
     syncNow(); // Upload now if there is signal; otherwise it waits on the phone.
     router.replace({
@@ -167,12 +171,12 @@ export default function CheckIn() {
 
           <View style={styles.moistureHead}>
             <Text style={styles.section}>{t.soilMoisture}</Text>
-            {zone.reading && (
+            {fresh && (
               <View style={styles.sensorNote}>
                 <WifiIcon size={14} color={colors.green} />
                 <Text style={styles.sensorText}>
-                  {zone.reading.sample ? t.sampleData : t.sensor} ·{' '}
-                  {Math.round(zone.reading.percent)}%
+                  {zone.reading!.sample ? t.sampleData : t.sensor} ·{' '}
+                  {Math.round(zone.reading!.percent)}%
                 </Text>
               </View>
             )}
@@ -180,15 +184,18 @@ export default function CheckIn() {
           <View style={styles.tiles} accessibilityRole="radiogroup">
             {MOISTURES.map((m) => {
               const on = moisture === m.value;
+              const locked = sensorLevel !== null && !on;
               return (
                 <Pressable
                   key={m.value}
-                  onPress={() => setMoisture(m.value)}
+                  onPress={() => setPicked(m.value)}
+                  disabled={sensorLevel !== null}
                   accessibilityRole="radio"
-                  accessibilityState={{ checked: on, selected: on }}
+                  accessibilityState={{ checked: on, selected: on, disabled: sensorLevel !== null }}
                   style={({ pressed }) => [
                     styles.tile,
                     on && styles.tileOn,
+                    locked && styles.tileLocked,
                     pressed && styles.pressed,
                   ]}
                 >
@@ -310,6 +317,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   tileOn: { backgroundColor: colors.orange },
+  tileLocked: { opacity: 0.4 },
   tileText: { fontFamily: fonts.medium, fontSize: 17, color: colors.text },
   cta: { marginTop: 26 },
 });
