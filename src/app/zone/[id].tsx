@@ -177,6 +177,7 @@ export default function ZoneDetails() {
               <StatusIcon status={zone.status} color={statusColors[zone.status]} size={17} />
               <Text style={styles.badgeText}>{statusLine}</Text>
             </View>
+            {!!zone.plant && <Text style={styles.plant}>{zone.plant}</Text>}
             <PrimaryButton label={t.checkIn} onPress={() => router.push(`/check-in/${zone.id}`)} />
           </View>
         </View>
@@ -326,12 +327,9 @@ const styles = StyleSheet.create({
   percent: { fontFamily: fonts.semibold },
   reading: { alignItems: 'flex-end', gap: 2 },
   readingSource: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
-  inner: {
-    height: 200,
-    borderRadius: 24,
-    overflow: 'hidden',
-  },
-  innerBody: { flex: 1, padding: 14, justifyContent: 'space-between' },
+  inner: { borderRadius: 24, overflow: 'hidden' },
+  innerBody: { padding: 14, gap: 14 },
+  plant: { fontFamily: fonts.semibold, fontSize: 24, color: colors.white, marginLeft: 4 },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
