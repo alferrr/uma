@@ -65,10 +65,10 @@ export default function Scan() {
     }
     busy.current = true;
     // A zone added on another phone may not be here yet: sync once and retry.
-    if (!open(id)) {
-      await syncNow();
-      if (!open(id)) setMessage(t.zoneNotFound);
-    }
+    if (open(id)) return; // stay busy: the camera keeps firing until it unmounts; focus resets it
+    await syncNow();
+    if (open(id)) return;
+    setMessage(t.zoneNotFound);
     busy.current = false;
   }
 
