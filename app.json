@@ -41,6 +41,14 @@
         }
       ],
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Uma to use your photos so you can add a picture of a zone.",
+          "cameraPermission": "Allow Uma to use the camera to scan the QR code on a zone.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "react-native-ble-plx",
         {
           "bluetoothAlwaysPermission": "Allow Uma to use Bluetooth to read the soil moisture sensor in a zone."
