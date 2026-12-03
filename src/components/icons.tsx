@@ -222,6 +222,9 @@ export const ScanIcon = (p: IconProps) => (
     d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"
   />
 );
+export const ImageIcon = (p: IconProps) => (
+  <StrokeIcon {...p} d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01" />
+);
 export const QrIcon = (p: IconProps) => (
   <StrokeIcon
     {...p}

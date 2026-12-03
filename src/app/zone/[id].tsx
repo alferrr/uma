@@ -6,10 +6,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CropTile, GreenStripes, ZoneAerial } from '@/components/art';
 import { FadeIn } from '@/components/FadeIn';
+import { ZonePhoto } from '@/components/ZonePhoto';
 import {
   ChevronLeft,
   DropIcon,
   HistoryIcon,
+  ImageIcon,
   PencilIcon,
   QrIcon,
   TrashIcon,
@@ -20,6 +22,7 @@ import { StatusIcon } from '@/components/status';
 import { startSensor, type SensorState } from '@/lib/ble';
 import { useCurrentFarm } from '@/lib/db';
 import { canManageFarm, removeZone } from '@/lib/farms';
+import { pickZonePhoto } from '@/lib/photos';
 import { useT } from '@/lib/i18n';
 import { useZoneById } from '@/lib/useZoneById';
 import { moistureFromPercent, toneFor } from '@/lib/zones';
@@ -35,6 +38,7 @@ export default function ZoneDetails() {
   const t = useT();
   const [sensor, setSensor] = useState<SensorState>('off');
   const stopSensor = useRef<(() => void) | null>(null);
+  const [uploading, setUploading] = useState(false);
   useEffect(() => () => stopSensor.current?.(), []);
 
   function toggleSensor() {
@@ -49,6 +53,14 @@ export default function ZoneDetails() {
       if (s === 'off' || s === 'read' || s === 'unavailable') stopSensor.current = null;
       if (s === 'unavailable') Alert.alert(t.sensorUnavailable);
     });
+  }
+
+  async function changePhoto() {
+    if (!zone || uploading) return;
+    setUploading(true);
+    const error = await pickZonePhoto(zone.id).catch(() => 'failed' as const);
+    setUploading(false);
+    if (error) Alert.alert(t.photoFailed);
   }
 
   if (!zone) {
@@ -87,7 +99,9 @@ export default function ZoneDetails() {
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      <ZoneAerial style={StyleSheet.absoluteFill} />
+      <ZonePhoto zoneId={zone.id} style={StyleSheet.absoluteFill}>
+        <ZoneAerial style={StyleSheet.absoluteFill} />
+      </ZonePhoto>
 
       <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
         <IconButton label={t.back} onPress={() => router.back()}>
@@ -194,6 +208,14 @@ export default function ZoneDetails() {
             color={colors.green}
             onPress={() => router.push(`/qr/${zone.id}`)}
           />
+          {canDelete && (
+            <Action
+              icon={<ImageIcon size={18} color={colors.green} />}
+              label={uploading ? t.uploading : t.zonePhoto}
+              color={colors.green}
+              onPress={changePhoto}
+            />
+          )}
           {canDelete && (
             <Action
               icon={<PencilIcon size={18} color={colors.text} />}

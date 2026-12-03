@@ -4,6 +4,7 @@ import { useT } from '@/lib/i18n';
 import { hoursSince, toneFor, type Zone } from '@/lib/zones';
 import { colors, fonts, statusColors } from '@/theme';
 import { CropTile } from './art';
+import { ZonePhoto } from './ZonePhoto';
 import { ArrowUpRight, DropIcon, PinIcon } from './icons';
 import { StatusIcon } from './status';
 
@@ -23,7 +24,9 @@ export function ZoneCard({ zone, onPress }: { zone: Zone; onPress: () => void })
       accessibilityLabel={`${zone.code}, ${statusWord}, ${t.lastChecked} ${when}`}
       style={({ pressed }) => [styles.card, pressed && { transform: [{ scale: 0.985 }] }]}
     >
-      <CropTile tone={toneFor(zone.status)} style={StyleSheet.absoluteFill} />
+      <ZonePhoto zoneId={zone.id} style={StyleSheet.absoluteFill}>
+        <CropTile tone={toneFor(zone.status)} style={StyleSheet.absoluteFill} />
+      </ZonePhoto>
       <View style={styles.shade} />
 
       <View style={styles.body}>
