@@ -337,26 +337,6 @@ const toReading = (r: ReadingRow): SensorReading => ({
   sample: !!r.sample,
 });
 
-const readingReaders = new Map<string, () => SensorReading[]>();
-/** A zone's latest readings (up to six), oldest first, for the hourly strip. */
-export function useReadings(zoneId: string | undefined) {
-  const key = zoneId ?? '';
-  let read = readingReaders.get(key);
-  if (!read) {
-    read = memo(() =>
-      db
-        .getAllSync<ReadingRow>(
-          'SELECT * FROM reading WHERE zone_id = ? ORDER BY read_at DESC LIMIT 6',
-          key,
-        )
-        .reverse()
-        .map(toReading),
-    );
-    readingReaders.set(key, read);
-  }
-  return useSyncExternalStore(subscribe, read);
-}
-
 export function removeMemberLocal(farmId: string, userId: string) {
   db.runSync('DELETE FROM member WHERE farm_id = ? AND user_id = ?', farmId, userId);
   emit();

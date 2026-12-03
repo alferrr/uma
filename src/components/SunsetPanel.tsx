@@ -16,9 +16,10 @@ export type HourItem = {
 };
 
 type Props = {
-  items: HourItem[];
-  selected: number;
-  onSelect: (index: number) => void;
+  /** The hour strip at the top; leave out for a card without one. */
+  items?: HourItem[];
+  selected?: number;
+  onSelect?: (index: number) => void;
   date: string;
   big: string;
   /** Right of the big number: small icon + status word. */
@@ -50,27 +51,29 @@ export function SunsetPanel(p: Props) {
       </Svg>
 
       <View style={styles.body}>
-        <View style={styles.hours} accessibilityRole="tablist">
-          {p.items.map((it, i) => {
-            const on = i === p.selected;
-            return (
-              <Pressable
-                key={it.key}
-                onPress={() => p.onSelect(i)}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: on }}
-                accessibilityLabel={it.label}
-                style={[styles.pill, on && styles.pillOn]}
-              >
-                <Text style={styles.hourText}>{it.hour}</Text>
-                {it.icon}
-                <Text style={styles.pillValue}>{it.value}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
+        {p.items && (
+          <View style={styles.hours} accessibilityRole="tablist">
+            {p.items.map((it, i) => {
+              const on = i === p.selected;
+              return (
+                <Pressable
+                  key={it.key}
+                  onPress={() => p.onSelect?.(i)}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: on }}
+                  accessibilityLabel={it.label}
+                  style={[styles.pill, on && styles.pillOn]}
+                >
+                  <Text style={styles.hourText}>{it.hour}</Text>
+                  {it.icon}
+                  <Text style={styles.pillValue}>{it.value}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
 
-        <Text style={styles.date}>{p.date}</Text>
+        <Text style={[styles.date, !p.items && { marginTop: 4 }]}>{p.date}</Text>
         <View style={styles.readingRow} accessible accessibilityLabel={p.accessibilityLabel}>
           <Text style={styles.big}>{p.big}</Text>
           <View style={styles.status}>
