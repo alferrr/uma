@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { NetworkPill } from '@/components/NetworkPill';
 import { syncNow } from '@/lib/sync';
 
 import { colors } from '@/theme';
@@ -42,6 +43,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.bg },
         }}
       />
+      <NetworkPill />
     </SafeAreaProvider>
   );
 }
