@@ -2,16 +2,36 @@
  * Live soil moisture from the ESP32 "Uma-Sensor" (firmware/moisture_ble) over
  * Bluetooth. It notifies one byte, 0-100 percent, every few seconds.
  */
+import 'expo-sqlite/localStorage/install';
+
 import type { BleManager, Subscription } from 'react-native-ble-plx';
 
 import { addReading } from './db';
 import { supabase } from './supabase';
+import { demoPercent } from './zones';
 
 // Must match SERVICE_UUID and CHAR_UUID in firmware/moisture_ble/moisture_ble.ino.
 const SERVICE = '7a1c0001-5d3e-4b8a-9f10-0a4b6c2d1e01';
 const CHAR = '7a1c0002-5d3e-4b8a-9f10-0a4b6c2d1e01';
 
 export type SensorState = 'off' | 'searching' | 'connected' | 'unavailable';
+
+const DEMO_KEY = 'uma.demoSensor';
+/** Demo mode (Profile): Connect sensor makes fake readings on the phone, no ESP32 needed. */
+export const isDemoSensor = () => localStorage.getItem(DEMO_KEY) === '1';
+export const setDemoSensor = (on: boolean) => localStorage.setItem(DEMO_KEY, on ? '1' : '0');
+
+/** Fake readings every 5 s, saved on the phone only so they never reach the server. */
+function startDemo(zoneId: string, onState: (s: SensorState) => void) {
+  const tick = () => addReading(zoneId, demoPercent(Date.now()));
+  tick();
+  const timer = setInterval(tick, 5000);
+  onState('connected');
+  return () => {
+    clearInterval(timer);
+    onState('off');
+  };
+}
 
 let manager: BleManager | null = null;
 
@@ -32,6 +52,7 @@ function save(zoneId: string, percent: number) {
 
 /** Find the sensor, connect and save each reading to the zone. Returns a stop function. */
 export function startSensor(zoneId: string, onState: (s: SensorState) => void): () => void {
+  if (isDemoSensor()) return startDemo(zoneId, onState);
   let m: BleManager;
   try {
     // Loaded here, not at the top: Expo Go has no Bluetooth module and would crash on import.

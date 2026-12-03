@@ -2,13 +2,14 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { GreenStripes } from '@/components/art';
 import { AuthLayout } from '@/components/AuthLayout';
 import {
   ChevronLeft,
   ChevronRight,
+  DropIcon,
   GlobeIcon,
   LogOutIcon,
   PinIcon,
@@ -17,6 +18,7 @@ import {
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { TextField } from '@/components/TextField';
 import { getUser, signOut, updateName } from '@/lib/auth';
+import { isDemoSensor, setDemoSensor } from '@/lib/ble';
 import { useCurrentFarm, useFarms, useUnsyncedCount } from '@/lib/db';
 import { useLanguage, useT } from '@/lib/i18n';
 import { syncNow } from '@/lib/sync';
@@ -49,6 +51,7 @@ export default function Profile() {
   const [savingName, setSavingName] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [syncFailed, setSyncFailed] = useState(false);
+  const [demo, setDemo] = useState(isDemoSensor);
 
   const changed = name.trim() !== (user?.name ?? '');
 
@@ -169,6 +172,26 @@ export default function Profile() {
           >
             <Text style={styles.syncBtnText}>{syncing ? t.syncing : t.syncNow}</Text>
           </Pressable>
+        </View>
+      </View>
+
+      <Text style={styles.section}>{t.demoTitle}</Text>
+      <View style={styles.card}>
+        <View style={styles.nav}>
+          <DropIcon size={22} color={colors.green} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.navLabel}>{t.demoSensor}</Text>
+            <Text style={styles.hint}>{t.demoSensorHint}</Text>
+          </View>
+          <Switch
+            value={demo}
+            onValueChange={(on) => {
+              setDemoSensor(on);
+              setDemo(on);
+            }}
+            trackColor={{ true: colors.green }}
+            accessibilityLabel={t.demoSensor}
+          />
         </View>
       </View>
 
@@ -293,6 +316,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   navLabel: { flex: 1, fontFamily: fonts.medium, fontSize: 16, color: colors.text },
+  hint: { marginTop: 2, fontFamily: fonts.regular, fontSize: 13, color: colors.muted },
   navValue: { maxWidth: '45%', fontFamily: fonts.regular, fontSize: 14, color: colors.muted },
   syncRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, paddingLeft: 18 },
   syncText: { flex: 1, fontFamily: fonts.regular, fontSize: 15, color: colors.text },

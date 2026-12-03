@@ -28,6 +28,12 @@ export function moistureFromPercent(p: number): Moisture {
   return 'dry';
 }
 
+/** Demo moisture: a slow 35-70% wave over 2 minutes, same as the ESP32 demo sketch. */
+export function demoPercent(ms: number) {
+  const t = Math.floor(ms / 1000) % 120;
+  return 35 + Math.floor(((t < 60 ? t : 120 - t) * 35) / 60);
+}
+
 /** Zones that need a visit: never checked, dry, dead plants, or not checked in 24 h. */
 export function needsVisit(z: Zone) {
   if (z.status !== 'ok') return true;

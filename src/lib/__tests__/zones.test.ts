@@ -1,6 +1,13 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { byAttention, hoursSince, moistureFromPercent, needsVisit, type Zone } from '../zones';
+import {
+  byAttention,
+  demoPercent,
+  hoursSince,
+  moistureFromPercent,
+  needsVisit,
+  type Zone,
+} from '../zones';
 
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
 
@@ -17,6 +24,15 @@ const zone = (over: Partial<Zone>): Zone => ({
   lastCheckedBy: null,
   reading: null,
   ...over,
+});
+
+describe('demoPercent', () => {
+  it('rises from 35 to 70 and back over 2 minutes', () => {
+    expect(demoPercent(0)).toBe(35);
+    expect(demoPercent(60_000)).toBe(70);
+    expect(demoPercent(119_000)).toBe(35);
+    expect(demoPercent(120_000)).toBe(35);
+  });
 });
 
 describe('moistureFromPercent', () => {
