@@ -21,7 +21,7 @@ Two: check each plant from memory.
 
 Three: nothing is written down, so a missed zone stays missed.
 
-So we made Uma.
+Meet Uma.
 
 At the zone, the worker scans its QR code, and that zone opens.
 
@@ -33,7 +33,7 @@ Back home, the owner sees which zone needs a visit today.
 
 When we tested it, here is what we heard.
 
-It's easy and the three buttons are clear. But does "Just right" mean it doesn't need water yet? Translated from Cebuano.
+It's easy and the three buttons are clear. But does "Just right" mean it doesn't need water yet?
 
 In our test, the grower wasn't sure what "Just right" means. We will revise the moisture labels to add a short hint under each one.
 
