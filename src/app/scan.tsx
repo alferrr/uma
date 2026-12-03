@@ -2,7 +2,16 @@ import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'ex
 import { router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useRef, useState } from 'react';
-import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Linking,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CropTile, FieldRows } from '@/components/art';
@@ -25,6 +34,11 @@ import { colors, fonts } from '@/theme';
 export default function Scan() {
   const t = useT();
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  // Fit on short phones (iPhone SE is 667pt tall) instead of scrolling.
+  const short = height < 760;
+  const box = short ? Math.max(170, Math.round(height * 0.28)) : 250;
+  const inset = Math.round(box * 0.16);
   const zones = useZones();
   const pending = useUnsyncedCount();
   const [permission, requestPermission] = useCameraPermissions();
@@ -108,14 +122,14 @@ export default function Scan() {
           </View>
         </View>
 
-        <Text style={styles.title} accessibilityRole="header">
+        <Text style={[styles.title, short && styles.titleShort]} accessibilityRole="header">
           {t.scanLead} <Text style={styles.strong}>{t.qrWord}</Text>
           {'\n'}
           {t.atThe} <Text style={styles.strong}>{t.zoneWord}</Text>
         </Text>
         <Text style={styles.body}>{t.scanBody}</Text>
 
-        <View style={styles.window}>
+        <View style={[styles.window, { width: box, height: box }, short && { marginTop: 18 }]}>
           {scanning ? (
             <CameraView
               style={StyleSheet.absoluteFill}
@@ -131,10 +145,10 @@ export default function Scan() {
             </View>
           )}
           {/* Corner marks, like the design's scan frame. */}
-          <View pointerEvents="none" style={[styles.corner, styles.tl]} />
-          <View pointerEvents="none" style={[styles.corner, styles.tr]} />
-          <View pointerEvents="none" style={[styles.corner, styles.bl]} />
-          <View pointerEvents="none" style={[styles.corner, styles.br]} />
+          <View pointerEvents="none" style={[styles.corner, styles.tl, { top: inset, left: inset }]} />
+          <View pointerEvents="none" style={[styles.corner, styles.tr, { top: inset, right: inset }]} />
+          <View pointerEvents="none" style={[styles.corner, styles.bl, { bottom: inset, left: inset }]} />
+          <View pointerEvents="none" style={[styles.corner, styles.br, { bottom: inset, right: inset }]} />
         </View>
 
         {!!message && (
@@ -149,7 +163,7 @@ export default function Scan() {
           </Pressable>
         )}
 
-        <View style={styles.bottom}>
+        <View style={[styles.bottom, short && { paddingTop: 16, gap: 8 }]}>
           {last && (
             <Pressable
               onPress={() => open(last.id)}
@@ -246,6 +260,7 @@ const styles = StyleSheet.create({
     color: colors.text,
     letterSpacing: -0.6,
   },
+  titleShort: { marginTop: 14, fontSize: 30, lineHeight: 36 },
   strong: { fontFamily: fonts.bold, color: colors.green },
   body: {
     marginTop: 12,
