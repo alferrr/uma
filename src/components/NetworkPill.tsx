@@ -11,6 +11,8 @@ type Phase = 'offline' | 'syncing' | 'synced' | 'failed';
 
 /** How long "synced" or "failed" stays before the pill slides away. */
 const RESULT_MS = 2500;
+/** Wait after the connection returns before syncing, so a flaky Wi-Fi join can settle. */
+const SETTLE_MS = 5000;
 
 /**
  * A small pill that slides down from the top: "You're offline" while there is no
@@ -36,14 +38,17 @@ export function NetworkPill() {
         return;
       }
       if (!wasOffline) return;
-      // Back online: upload what was saved while offline.
+      // Back online: hide the pill, wait for the connection to settle, then upload.
       wasOffline = false;
-      setPhase('syncing');
-      syncNow().then((ok) => {
-        if (!live || wasOffline) return; // dropped again mid-sync: keep showing offline
-        setPhase(ok ? 'synced' : 'failed');
-        timer = setTimeout(() => setPhase(null), RESULT_MS);
-      });
+      setPhase(null);
+      timer = setTimeout(() => {
+        setPhase('syncing');
+        syncNow().then((ok) => {
+          if (!live || wasOffline) return; // dropped again mid-sync: keep showing offline
+          setPhase(ok ? 'synced' : 'failed');
+          timer = setTimeout(() => setPhase(null), RESULT_MS);
+        });
+      }, SETTLE_MS);
     };
     getNetworkStateAsync().then(onChange);
     const sub = addNetworkStateListener(onChange);
