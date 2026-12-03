@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,6 +16,7 @@ import {
 import { IconButton } from '@/components/IconButton';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { StatusIcon } from '@/components/status';
+import { startSensor, type SensorState } from '@/lib/ble';
 import { useCurrentFarm } from '@/lib/db';
 import { canManageFarm, removeZone } from '@/lib/farms';
 import { useT } from '@/lib/i18n';
@@ -30,6 +32,23 @@ export default function ZoneDetails() {
   const canDelete = canManageFarm(farm);
   const insets = useSafeAreaInsets();
   const t = useT();
+  const [sensor, setSensor] = useState<SensorState>('off');
+  const stopSensor = useRef<(() => void) | null>(null);
+  useEffect(() => () => stopSensor.current?.(), []);
+
+  function toggleSensor() {
+    if (!zone) return;
+    if (stopSensor.current) {
+      stopSensor.current();
+      stopSensor.current = null;
+      return;
+    }
+    stopSensor.current = startSensor(zone.id, (s) => {
+      setSensor(s);
+      if (s === 'off' || s === 'unavailable') stopSensor.current = null;
+      if (s === 'unavailable') Alert.alert(t.sensorUnavailable);
+    });
+  }
 
   if (!zone) {
     return (
@@ -147,6 +166,18 @@ export default function ZoneDetails() {
             label={t.history}
             color={colors.green}
             onPress={() => router.push(`/history/${zone.id}`)}
+          />
+          <Action
+            icon={<DropIcon size={18} color={colors.green} />}
+            label={
+              sensor === 'connected'
+                ? t.sensorLive
+                : sensor === 'searching'
+                  ? t.sensorSearching
+                  : t.sensorConnect
+            }
+            color={colors.green}
+            onPress={toggleSensor}
           />
           <Action
             icon={<QrIcon size={18} color={colors.green} />}
