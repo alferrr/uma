@@ -30,7 +30,7 @@ import { colors, fonts, statusColors } from '@/theme';
 
 /** Screen 7 · Zone details */
 export default function ZoneDetails() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, sensor: autoSensor } = useLocalSearchParams<{ id: string; sensor?: string }>();
   const zone = useZoneById(id);
   const farm = useCurrentFarm();
   const canDelete = canManageFarm(farm);
@@ -40,6 +40,14 @@ export default function ZoneDetails() {
   const stopSensor = useRef<(() => void) | null>(null);
   const [uploading, setUploading] = useState(false);
   useEffect(() => () => stopSensor.current?.(), []);
+  // Opened by scanning the zone's QR: connect to its sensor straight away, once.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (autoSensor !== '1' || !zone || autoStarted.current) return;
+    autoStarted.current = true;
+    toggleSensor();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoSensor, zone?.id]);
 
   function toggleSensor() {
     if (!zone) return;

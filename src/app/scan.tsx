@@ -46,13 +46,13 @@ export default function Scan() {
     .filter((z) => z.lastCheckedAt)
     .sort((a, b) => b.lastCheckedAt!.localeCompare(a.lastCheckedAt!))[0];
 
-  function open(id: string) {
+  function open(id: string, scanned = false) {
     const row = findZone(id);
     if (!row) return false;
     if (row.farm_id) setCurrentFarm(row.farm_id);
     setScanning(false);
     setPicking(false);
-    router.push(`/zone/${id}`);
+    router.push(scanned ? `/zone/${id}?sensor=1` : `/zone/${id}`);
     return true;
   }
 
@@ -65,9 +65,9 @@ export default function Scan() {
     }
     busy.current = true;
     // A zone added on another phone may not be here yet: sync once and retry.
-    if (open(id)) return; // stay busy: the camera keeps firing until it unmounts; focus resets it
+    if (open(id, true)) return; // stay busy: the camera keeps firing until it unmounts; focus resets it
     await syncNow();
-    if (open(id)) return;
+    if (open(id, true)) return;
     setMessage(t.zoneNotFound);
     busy.current = false;
   }
