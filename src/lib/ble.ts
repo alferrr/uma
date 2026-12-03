@@ -15,7 +15,17 @@ const SERVICE = '7a1c0001-5d3e-4b8a-9f10-0a4b6c2d1e01';
 const CHAR = '7a1c0002-5d3e-4b8a-9f10-0a4b6c2d1e01';
 
 /** `reading` and `read` are Demo mode: taking one reading, and done. */
-export type SensorState = 'off' | 'searching' | 'connected' | 'reading' | 'read' | 'unavailable';
+export type SensorState =
+  | 'off'
+  | 'searching'
+  | 'connected'
+  | 'reading'
+  | 'read'
+  | 'unavailable'
+  | 'failed';
+
+/** Give up if the sensor has not connected by then. */
+const CONNECT_TIMEOUT_MS = 5000;
 
 const DEMO_KEY = 'uma.demoSensor';
 /** Demo mode (Profile): the sensor button makes a fake reading on the phone, no ESP32 needed. */
@@ -76,10 +86,12 @@ export function startSensor(zoneId: string, onState: (s: SensorState) => void): 
   let stopped = false;
   let deviceId: string | null = null;
   let monitor: Subscription | null = null;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
   // Fully stops scanning and the connection, then reports the final state once.
   const finish = (state: SensorState) => {
     if (stopped) return;
     stopped = true;
+    clearTimeout(timeout);
     power.remove();
     m.stopDeviceScan();
     monitor?.remove();
@@ -87,6 +99,7 @@ export function startSensor(zoneId: string, onState: (s: SensorState) => void): 
     onState(state);
   };
   onState('searching');
+  timeout = setTimeout(() => finish('failed'), CONNECT_TIMEOUT_MS);
 
   const power = m.onStateChange((state) => {
     if (state === 'Unsupported' || state === 'Unauthorized' || state === 'PoweredOff') {
@@ -105,6 +118,7 @@ export function startSensor(zoneId: string, onState: (s: SensorState) => void): 
         deviceId = d.id;
         await d.discoverAllServicesAndCharacteristics();
         if (stopped) return void m.cancelDeviceConnection(d.id).catch(() => {});
+        clearTimeout(timeout);
         onState('connected');
         monitor = d.monitorCharacteristicForService(SERVICE, CHAR, (err, c) => {
           if (err) return finish('off'); // disconnected or out of range

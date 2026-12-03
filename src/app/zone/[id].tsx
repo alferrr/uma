@@ -58,8 +58,10 @@ export default function ZoneDetails() {
     }
     stopSensor.current = startSensor(zone.id, (s) => {
       setSensor(s);
-      if (s === 'off' || s === 'read' || s === 'unavailable') stopSensor.current = null;
+      if (s === 'off' || s === 'read' || s === 'unavailable' || s === 'failed')
+        stopSensor.current = null;
       if (s === 'unavailable') Alert.alert(t.sensorUnavailable);
+      if (s === 'failed') Alert.alert(t.sensorFailed);
     });
   }
 
@@ -206,6 +208,7 @@ export default function ZoneDetails() {
                 reading: t.sensorReading,
                 read: t.sensorReadAgain,
                 unavailable: t.sensorConnect,
+                failed: t.sensorConnect,
               }[sensor]
             }
             color={colors.green}
