@@ -5,6 +5,7 @@
 #include <BLE2902.h>
 
 const int PIN = 34;
+const bool DEMO = true;  // true: send a slow fake 35-70% wave, ignore the sensor
 const int RAW_DRY = 3000;  // placeholder: measure in air with moisture_raw
 const int RAW_WET = 1300;  // placeholder: measure in water with moisture_raw
 
@@ -24,6 +25,10 @@ class Callbacks : public BLEServerCallbacks {
 };
 
 uint8_t readPercent() {
+  if (DEMO) {
+    long t = (millis() / 1000) % 120;  // 2-minute cycle
+    return 35 + (t < 60 ? t : 120 - t) * 35 / 60;
+  }
   long raw = analogRead(PIN);
   return (uint8_t)constrain(map(raw, RAW_DRY, RAW_WET, 0, 100), 0, 100);
 }
