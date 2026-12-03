@@ -16,14 +16,23 @@ const LON = 123.8854;
 const URL =
   `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}` +
   '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day' +
-  '&hourly=temperature_2m,weather_code,is_day&forecast_hours=6' +
-  '&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min' +
-  '&timezone=Asia%2FManila&forecast_days=1';
+  '&hourly=temperature_2m,weather_code,is_day&forecast_hours=24' +
+  '&daily=weather_code,precipitation_probability_max,temperature_2m_max,temperature_2m_min' +
+  '&timezone=Asia%2FManila&forecast_days=7';
 
 const CACHE_KEY = 'uma.weather';
 const FRESH_MS = 15 * 60_000;
 
 export type HourWeather = { hour: string; tempC: number; condition: Condition; isDay: boolean };
+
+/** One day of the 7-day forecast; `date` is the farm's local date, like "2026-12-04". */
+export type DayWeather = {
+  date: string;
+  condition: Condition;
+  rainChance: number;
+  highC: number;
+  lowC: number;
+};
 
 export type Weather = {
   tempC: number;
@@ -34,8 +43,10 @@ export type Weather = {
   rainChance: number;
   highC: number;
   lowC: number;
-  /** The current hour and the next five, for the strip on Home. */
+  /** The current hour and the next 23. Home shows the first six. */
   hours: HourWeather[];
+  /** Today and the next six days. */
+  days: DayWeather[];
   /** ISO time this reading was fetched. */
   fetchedAt: string;
 };
@@ -55,6 +66,8 @@ type Forecast = {
     is_day: number[];
   };
   daily: {
+    time: string[];
+    weather_code: number[];
     precipitation_probability_max: (number | null)[];
     temperature_2m_max: number[];
     temperature_2m_min: number[];
@@ -80,6 +93,13 @@ async function fetchWeather(): Promise<Weather> {
       condition: conditionFromCode(j.hourly.weather_code[i]!),
       isDay: j.hourly.is_day[i] === 1,
     })),
+    days: j.daily.time.map((date, i) => ({
+      date,
+      condition: conditionFromCode(j.daily.weather_code[i]!),
+      rainChance: j.daily.precipitation_probability_max[i] ?? 0,
+      highC: j.daily.temperature_2m_max[i]!,
+      lowC: j.daily.temperature_2m_min[i]!,
+    })),
     fetchedAt: new Date().toISOString(),
   };
 }
@@ -88,7 +108,8 @@ function readCache(): Weather | null {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     const w = raw ? (JSON.parse(raw) as Weather) : null;
-    return w && Array.isArray(w.hours) ? w : null;
+    // Readings cached before the 7-day forecast existed are dropped and fetched again.
+    return w && Array.isArray(w.hours) && Array.isArray(w.days) ? w : null;
   } catch {
     return null;
   }
