@@ -39,6 +39,12 @@
           "cameraPermission": "Allow Uma to use the camera to scan the QR code on a zone.",
           "recordAudioAndroid": false
         }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "bluetoothAlwaysPermission": "Allow Uma to use Bluetooth to read the soil moisture sensor in a zone."
+        }
       ]
     ],
     "scheme": "uma",
