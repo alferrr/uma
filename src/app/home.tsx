@@ -31,6 +31,7 @@ import { useCurrentFarm, useReadings, useZones } from '@/lib/db';
 import { canManageFarm } from '@/lib/farms';
 import { useLanguage, useT } from '@/lib/i18n';
 import { syncNow } from '@/lib/sync';
+import { hourLabel } from '@/lib/time';
 import { refreshWeather } from '@/lib/weather';
 import { byAttention, moistureFromPercent, toneFor, type Status } from '@/lib/zones';
 import { colors, fonts } from '@/theme';
@@ -96,7 +97,7 @@ export default function Home() {
     picked === null ? readings.length - 1 : Math.min(picked, readings.length - 1);
   const reading = readings[readingIndex];
   const level = reading ? moistureFromPercent(reading.percent) : null;
-  const hourOf = (iso: string) => String(new Date(iso).getHours()).padStart(2, '0');
+  const hourOf = (iso: string) => hourLabel(new Date(iso).getHours());
   const clock = (iso: string) =>
     new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
@@ -182,7 +183,7 @@ export default function Home() {
                 hour: hourOf(r.readAt),
                 icon: <DropIcon size={20} color={colors.white} />,
                 value: `${Math.round(r.percent)}%`,
-                label: `${hourOf(r.readAt)}:00, ${Math.round(r.percent)}%`,
+                label: `${hourOf(r.readAt)}, ${Math.round(r.percent)}%`,
               }))}
               selected={readingIndex}
               onSelect={setPicked}

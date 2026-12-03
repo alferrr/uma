@@ -8,7 +8,7 @@ import { WifiIcon } from './icons';
 
 export type HourItem = {
   key: string;
-  /** Two-digit hour, like "09". */
+  /** Hour label, like "9AM" or "12MN". */
   hour: string;
   icon: ReactNode;
   value: string;

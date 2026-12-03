@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useT } from '@/lib/i18n';
+import { hourLabel } from '@/lib/time';
 import { useWeather, type Condition } from '@/lib/weather';
 import { colors, fonts } from '@/theme';
 import {
@@ -84,10 +85,10 @@ export function WeatherCard({ date }: { date: string }) {
       <SunsetPanel
         items={w.hours.map((x) => ({
           key: x.hour,
-          hour: x.hour,
+          hour: hourLabel(Number(x.hour)),
           icon: <ConditionIcon condition={x.condition} isDay={x.isDay} size={20} />,
           value: temp(x.tempC),
-          label: `${x.hour}:00, ${temp(x.tempC)}, ${t.conditions[x.condition]}`,
+          label: `${hourLabel(Number(x.hour))}, ${temp(x.tempC)}, ${t.conditions[x.condition]}`,
         }))}
         selected={index}
         onSelect={setPicked}
