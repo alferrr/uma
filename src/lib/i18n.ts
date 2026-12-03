@@ -194,6 +194,11 @@ const en = {
   offline: 'Offline',
   weatherUnavailable: 'Weather unavailable',
   tryAgain: 'Try again',
+  humidity: 'Humidity',
+  wind: 'Wind',
+  next24Hours: 'Next 24 hours',
+  next7Days: 'Next 7 days',
+  today: 'Today',
   status: {
     ok: 'Okay',
     needs_water: 'Needs water',
@@ -415,6 +420,11 @@ const ceb: Strings = {
   live: 'Live',
   offline: 'Offline',
   weatherUnavailable: 'Walay datos sa panahon',
+  humidity: 'Kaumog sa hangin',
+  wind: 'Hangin',
+  next24Hours: 'Sunod nga 24 ka oras',
+  next7Days: 'Sunod nga 7 ka adlaw',
+  today: 'Karon',
   tryAgain: 'Sulayi pag-usab',
   status: {
     ok: 'Okay',
@@ -635,6 +645,11 @@ const tl: Strings = {
   live: 'Live',
   offline: 'Offline',
   weatherUnavailable: 'Walang datos ng panahon',
+  humidity: 'Halumigmig',
+  wind: 'Hangin',
+  next24Hours: 'Susunod na 24 oras',
+  next7Days: 'Susunod na 7 araw',
+  today: 'Ngayon',
   tryAgain: 'Subukan ulit',
   status: {
     ok: 'Okay',
@@ -669,6 +684,9 @@ const tl: Strings = {
 };
 
 export const STRINGS: Record<Lang, Strings> = { ceb, en, tl };
+
+/** Locale for dates and weekdays; Hermes has no Cebuano data, so it uses English. */
+export const DATE_LOCALE = { en: 'en-GB', ceb: 'en-GB', tl: 'fil-PH' } as const;
 
 const KEY = 'uma.language';
 let current: Lang | null = (localStorage.getItem(KEY) as Lang | null) ?? null;

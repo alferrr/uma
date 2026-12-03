@@ -29,7 +29,7 @@ import { ZoneCard } from '@/components/ZoneCard';
 import { getUser } from '@/lib/auth';
 import { useCurrentFarm, useReadings, useZones } from '@/lib/db';
 import { canManageFarm } from '@/lib/farms';
-import { useLanguage, useT } from '@/lib/i18n';
+import { DATE_LOCALE, useLanguage, useT } from '@/lib/i18n';
 import { syncNow } from '@/lib/sync';
 import { hourLabel } from '@/lib/time';
 import { refreshWeather } from '@/lib/weather';
@@ -47,8 +47,6 @@ function initials(name: string) {
     .map((w) => w[0]!.toUpperCase())
     .join('');
 }
-
-const LOCALE = { en: 'en-GB', ceb: 'en-GB', tl: 'fil-PH' } as const;
 
 /** Screen 5 · Home */
 export default function Home() {
@@ -81,7 +79,7 @@ export default function Home() {
   const now = new Date();
   const h = now.getHours();
   const greeting = h < 12 ? t.goodMorning : h < 18 ? t.goodAfternoon : t.goodEvening;
-  const today = now.toLocaleDateString(LOCALE[lang], {
+  const today = now.toLocaleDateString(DATE_LOCALE[lang], {
     weekday: 'long',
     day: 'numeric',
     month: 'short',

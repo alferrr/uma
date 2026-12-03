@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -17,7 +18,7 @@ import {
 } from './icons';
 import { LivePill, SunsetPanel } from './SunsetPanel';
 
-function ConditionIcon({
+export function ConditionIcon({
   condition,
   isDay,
   size,
@@ -76,40 +77,48 @@ export function WeatherCard({ date }: { date: string }) {
     );
   }
 
-  const index = Math.min(picked, w.hours.length - 1);
-  const h = w.hours[index]!;
+  const hours = w.hours.slice(0, 6);
+  const index = Math.min(picked, hours.length - 1);
+  const h = hours[index]!;
   const temp = (c: number) => `${Math.round(c)}°`;
 
+  // Tapping the card (outside the hour pills) opens the Weather page; iOS 18+ zooms it open.
   return (
-    <View style={styles.wrap}>
-      <SunsetPanel
-        items={w.hours.map((x) => ({
-          key: x.hour,
-          hour: hourLabel(Number(x.hour)),
-          icon: <ConditionIcon condition={x.condition} isDay={x.isDay} size={20} />,
-          value: temp(x.tempC),
-          label: `${hourLabel(Number(x.hour))}, ${temp(x.tempC)}, ${t.conditions[x.condition]}`,
-        }))}
-        selected={index}
-        onSelect={setPicked}
-        date={date}
-        big={temp(h.tempC)}
-        statusIcon={
-          <ConditionIcon condition={h.condition} isDay={h.isDay} size={18} color="#F3D27A" />
-        }
-        statusText={t.conditions[h.condition]}
-        statusSub={`${t.rainToday} ${w.rainChance}%`}
-        footerIcon={<PinIcon size={16} color={colors.white} />}
-        footerText={`${t.weather} · ${t.weatherPlace}`}
-        footerRight={
-          <LivePill
-            offline={stale}
-            text={`${stale ? t.offline : t.live} · ${clock(w.fetchedAt)}`}
-          />
-        }
-        accessibilityLabel={`${t.weather}, ${t.weatherPlace}, ${temp(h.tempC)}, ${t.conditions[h.condition]}`}
-      />
-    </View>
+    <Link href="/weather" asChild>
+      <Pressable style={styles.wrap} accessible={false}>
+        <Link.AppleZoom>
+          <View>
+            <SunsetPanel
+              items={hours.map((x) => ({
+                key: x.hour,
+                hour: hourLabel(Number(x.hour)),
+                icon: <ConditionIcon condition={x.condition} isDay={x.isDay} size={20} />,
+                value: temp(x.tempC),
+                label: `${hourLabel(Number(x.hour))}, ${temp(x.tempC)}, ${t.conditions[x.condition]}`,
+              }))}
+              selected={index}
+              onSelect={setPicked}
+              date={date}
+              big={temp(h.tempC)}
+              statusIcon={
+                <ConditionIcon condition={h.condition} isDay={h.isDay} size={18} color="#F3D27A" />
+              }
+              statusText={t.conditions[h.condition]}
+              statusSub={`${t.rainToday} ${w.rainChance}%`}
+              footerIcon={<PinIcon size={16} color={colors.white} />}
+              footerText={`${t.weather} · ${t.weatherPlace}`}
+              footerRight={
+                <LivePill
+                  offline={stale}
+                  text={`${stale ? t.offline : t.live} · ${clock(w.fetchedAt)}`}
+                />
+              }
+              accessibilityLabel={`${t.weather}, ${t.weatherPlace}, ${temp(h.tempC)}, ${t.conditions[h.condition]}`}
+            />
+          </View>
+        </Link.AppleZoom>
+      </Pressable>
+    </Link>
   );
 }
 
