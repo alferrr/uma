@@ -2,16 +2,7 @@ import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'ex
 import { router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useRef, useState } from 'react';
-import {
-  Linking,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CropTile, FieldRows } from '@/components/art';
@@ -34,10 +25,8 @@ import { colors, fonts } from '@/theme';
 export default function Scan() {
   const t = useT();
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
-  // Fit on short phones (iPhone SE is 667pt tall) instead of scrolling.
-  const short = height < 760;
-  const box = short ? Math.max(170, Math.round(height * 0.28)) : 250;
+  // The square fills whatever height is left, so the page never scrolls.
+  const [box, setBox] = useState(0);
   const inset = Math.round(box * 0.16);
   const zones = useZones();
   const pending = useUnsyncedCount();
@@ -48,12 +37,19 @@ export default function Scan() {
   // The scanner fires many times a second; only act on the first good code.
   const busy = useRef(false);
 
-  // Only one camera preview can run at a time: stop it whenever this screen is left.
+  // The camera opens on its own while this screen is in front; only one preview can run at a time.
+  const startCamera = useCallback(() => {
+    requestPermission().then((p) => {
+      setMessage(p.granted ? undefined : t.cameraOff);
+      setScanning(p.granted);
+    });
+  }, [requestPermission, t]);
   useFocusEffect(
     useCallback(() => {
       busy.current = false;
+      startCamera();
       return () => setScanning(false);
-    }, []),
+    }, [startCamera]),
   );
 
   const last = zones
@@ -64,7 +60,6 @@ export default function Scan() {
     const row = findZone(id);
     if (!row) return false;
     if (row.farm_id) setCurrentFarm(row.farm_id);
-    setScanning(false);
     setPicking(false);
     router.push(scanned ? `/zone/${id}?sensor=1` : `/zone/${id}`);
     return true;
@@ -86,31 +81,14 @@ export default function Scan() {
     busy.current = false;
   }
 
-  async function toggleScan() {
-    setMessage(undefined);
-    if (scanning) {
-      setScanning(false);
-      return;
-    }
-    let granted = permission?.granted ?? false;
-    if (!granted && permission?.canAskAgain !== false)
-      granted = (await requestPermission()).granted;
-    if (granted) setScanning(true);
-    else setMessage(t.cameraOff);
-  }
-
   const blocked = permission && !permission.granted && !permission.canAskAgain;
 
   return (
     <View style={styles.root}>
       <StatusBar style="dark" />
       <FieldRows style={styles.field} />
-      <ScrollView
-        contentContainerStyle={[
-          styles.content,
-          { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20 },
-        ]}
-        showsVerticalScrollIndicator={false}
+      <View
+        style={[styles.content, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20 }]}
       >
         <View style={styles.topRow}>
           <IconButton label={t.back} onPress={() => router.back()} variant="light">
@@ -122,33 +100,59 @@ export default function Scan() {
           </View>
         </View>
 
-        <Text style={[styles.title, short && styles.titleShort]} accessibilityRole="header">
+        <Text style={styles.title} accessibilityRole="header">
           {t.scanLead} <Text style={styles.strong}>{t.qrWord}</Text>
           {'\n'}
           {t.atThe} <Text style={styles.strong}>{t.zoneWord}</Text>
         </Text>
         <Text style={styles.body}>{t.scanBody}</Text>
 
-        <View style={[styles.window, { width: box, height: box }, short && { marginTop: 18 }]}>
-          {scanning ? (
-            <CameraView
-              style={StyleSheet.absoluteFill}
-              facing="back"
-              barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
-              onBarcodeScanned={onScanned}
+        <View
+          style={styles.windowArea}
+          onLayout={(e) => {
+            const { width, height } = e.nativeEvent.layout;
+            setBox(Math.min(width, height, 300));
+          }}
+        >
+          <View style={[styles.window, { width: box, height: box }]}>
+            {scanning ? (
+              <CameraView
+                style={StyleSheet.absoluteFill}
+                facing="back"
+                barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
+                onBarcodeScanned={onScanned}
+              />
+            ) : (
+              // Camera refused: tapping the square asks again, or opens Settings once iOS stops asking.
+              <Pressable
+                style={styles.idle}
+                onPress={blocked ? () => Linking.openSettings() : startCamera}
+                accessibilityRole="button"
+                accessibilityLabel={blocked ? t.openSettings : t.scanLead}
+              >
+                <View style={styles.idleIcon}>
+                  <ScanIcon size={34} color={colors.green} />
+                </View>
+              </Pressable>
+            )}
+            {/* Corner marks, like the design's scan frame. */}
+            <View
+              pointerEvents="none"
+              style={[styles.corner, styles.tl, { top: inset, left: inset }]}
             />
-          ) : (
-            <View style={styles.idle}>
-              <View style={styles.idleIcon}>
-                <ScanIcon size={34} color={colors.green} />
-              </View>
-            </View>
-          )}
-          {/* Corner marks, like the design's scan frame. */}
-          <View pointerEvents="none" style={[styles.corner, styles.tl, { top: inset, left: inset }]} />
-          <View pointerEvents="none" style={[styles.corner, styles.tr, { top: inset, right: inset }]} />
-          <View pointerEvents="none" style={[styles.corner, styles.bl, { bottom: inset, left: inset }]} />
-          <View pointerEvents="none" style={[styles.corner, styles.br, { bottom: inset, right: inset }]} />
+            <View
+              pointerEvents="none"
+              style={[styles.corner, styles.tr, { top: inset, right: inset }]}
+            />
+            <View
+              pointerEvents="none"
+              style={[styles.corner, styles.bl, { bottom: inset, left: inset }]}
+            />
+            <View
+              pointerEvents="none"
+              style={[styles.corner, styles.br, { bottom: inset, right: inset }]}
+            />
+          </View>
         </View>
 
         {!!message && (
@@ -156,14 +160,13 @@ export default function Scan() {
             {message}
           </Text>
         )}
-        {scanning && <Text style={styles.hint}>{t.noCameraHint}</Text>}
         {blocked && (
           <Pressable onPress={() => Linking.openSettings()} accessibilityRole="button">
             <Text style={styles.link}>{t.openSettings}</Text>
           </Pressable>
         )}
 
-        <View style={[styles.bottom, short && { paddingTop: 16, gap: 8 }]}>
+        <View style={styles.bottom}>
           {last && (
             <Pressable
               onPress={() => open(last.id)}
@@ -184,7 +187,6 @@ export default function Scan() {
             </Pressable>
           )}
 
-          <PrimaryButton label={scanning ? t.stopScan : t.scanQr} onPress={toggleScan} />
           <Pressable
             onPress={() => setPicking(true)}
             accessibilityRole="button"
@@ -193,7 +195,7 @@ export default function Scan() {
             <Text style={styles.manualText}>{t.pickManually}</Text>
           </Pressable>
         </View>
-      </ScrollView>
+      </View>
 
       <Modal
         visible={picking}
@@ -239,8 +241,12 @@ const CORNER = 34;
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   field: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '62%' },
-  content: { flexGrow: 1, paddingHorizontal: 24 },
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  content: { flex: 1, paddingHorizontal: 24 },
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   syncPill: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -260,7 +266,6 @@ const styles = StyleSheet.create({
     color: colors.text,
     letterSpacing: -0.6,
   },
-  titleShort: { marginTop: 14, fontSize: 30, lineHeight: 36 },
   strong: { fontFamily: fonts.bold, color: colors.green },
   body: {
     marginTop: 12,
@@ -269,11 +274,14 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: '#3B3B38',
   },
+  windowArea: {
+    flex: 1,
+    minHeight: 0,
+    marginTop: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   window: {
-    marginTop: 30,
-    alignSelf: 'center',
-    width: 250,
-    height: 250,
     borderRadius: 36,
     overflow: 'hidden',
     backgroundColor: 'rgba(255,255,255,0.35)',
@@ -289,9 +297,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  corner: { position: 'absolute', width: CORNER, height: CORNER, borderColor: colors.white },
-  tl: { top: 40, left: 40, borderTopWidth: 4, borderLeftWidth: 4, borderTopLeftRadius: 10 },
-  tr: { top: 40, right: 40, borderTopWidth: 4, borderRightWidth: 4, borderTopRightRadius: 10 },
+  corner: {
+    position: 'absolute',
+    width: CORNER,
+    height: CORNER,
+    borderColor: colors.white,
+  },
+  tl: {
+    top: 40,
+    left: 40,
+    borderTopWidth: 4,
+    borderLeftWidth: 4,
+    borderTopLeftRadius: 10,
+  },
+  tr: {
+    top: 40,
+    right: 40,
+    borderTopWidth: 4,
+    borderRightWidth: 4,
+    borderTopRightRadius: 10,
+  },
   bl: {
     bottom: 40,
     left: 40,
@@ -313,13 +338,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.danger,
   },
-  hint: {
-    marginTop: 10,
-    textAlign: 'center',
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: colors.text,
-  },
   link: {
     marginTop: 8,
     textAlign: 'center',
@@ -328,7 +346,7 @@ const styles = StyleSheet.create({
     color: colors.green,
     textDecorationLine: 'underline',
   },
-  bottom: { marginTop: 'auto', paddingTop: 28, gap: 12 },
+  bottom: { paddingTop: 16, gap: 12 },
   lastCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -341,7 +359,11 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.35)',
   },
   lastThumb: { width: 52, height: 52, borderRadius: 26, overflow: 'hidden' },
-  lastLabel: { fontFamily: fonts.regular, fontSize: 13, color: 'rgba(255,255,255,0.85)' },
+  lastLabel: {
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    color: 'rgba(255,255,255,0.85)',
+  },
   lastValue: { fontFamily: fonts.medium, fontSize: 17, color: colors.white },
   manual: {
     height: 58,
@@ -371,5 +393,10 @@ const styles = StyleSheet.create({
   pickRow: { height: 92, borderRadius: 22, overflow: 'hidden' },
   pickBody: { flex: 1, padding: 12, justifyContent: 'space-between' },
   pickMeta: { fontFamily: fonts.regular, fontSize: 13, color: colors.white },
-  empty: { textAlign: 'center', fontFamily: fonts.regular, fontSize: 15, color: colors.muted },
+  empty: {
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 15,
+    color: colors.muted,
+  },
 });
