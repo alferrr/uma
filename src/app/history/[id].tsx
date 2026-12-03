@@ -74,8 +74,9 @@ export default function History() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.surface },
-  hero: { height: 240, overflow: 'hidden' },
-  heroBody: { flex: 1, paddingHorizontal: 30, paddingBottom: 56, justifyContent: 'space-between' },
+  // Sized by its content so a long zone code or title never slides under the sheet.
+  hero: { overflow: 'hidden' },
+  heroBody: { paddingHorizontal: 30, paddingBottom: 56, gap: 18 },
   sheet: {
     flex: 1,
     marginTop: -32,
@@ -101,7 +102,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   status: { fontFamily: fonts.medium, fontSize: 16, color: colors.text },
-  meta: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 5 },
   metaText: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted, marginRight: 6 },
   by: { fontFamily: fonts.regular, fontSize: 13, color: colors.green },
   pending: {
