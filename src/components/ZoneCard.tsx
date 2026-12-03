@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useT } from '@/lib/i18n';
-import { hoursSince, toneFor, type Zone } from '@/lib/zones';
+import { hoursSince, moistureFromPercent, toneFor, type Zone } from '@/lib/zones';
 import { colors, fonts, statusColors } from '@/theme';
 import { CropTile } from './art';
 import { ZonePhoto } from './ZonePhoto';
@@ -12,6 +12,10 @@ import { StatusIcon } from './status';
 export function ZoneCard({ zone, onPress }: { zone: Zone; onPress: () => void }) {
   const t = useT();
   const when = zone.lastCheckedAt ? t.hoursAgo(hoursSince(zone.lastCheckedAt)) : t.never;
+  // A sensor reading wins over the last finger test, as on Zone details. Seeded
+  // sample readings are skipped here: the card has no room for their "Sample data" label.
+  const sensor = zone.reading && !zone.reading.sample ? zone.reading : null;
+  const level = sensor ? moistureFromPercent(sensor.percent) : zone.moisture;
   const statusWord =
     zone.status === 'dead' && zone.deadCount
       ? `${t.status.dead} · ${zone.deadCount}`
@@ -35,10 +39,13 @@ export function ZoneCard({ zone, onPress }: { zone: Zone; onPress: () => void })
             <StatusIcon status={zone.status} color={statusColors[zone.status]} size={18} />
             <Text style={styles.badgeText}>{statusWord}</Text>
           </View>
-          {zone.moisture && (
+          {level && (
             <View style={styles.moisture}>
-              <DropIcon size={18} color={zone.moisture === 'dry' ? colors.orange : '#F3D27A'} />
-              <Text style={styles.moistureText}>{t.moisture[zone.moisture]}</Text>
+              <DropIcon size={18} color={level === 'dry' ? colors.orange : '#F3D27A'} />
+              <Text style={styles.moistureText}>
+                {sensor ? `${Math.round(sensor.percent)}% ` : ''}
+                {t.moisture[level]}
+              </Text>
             </View>
           )}
         </View>

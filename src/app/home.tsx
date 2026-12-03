@@ -15,15 +15,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CropTile, SunsetField } from '@/components/art';
 import {
   ChevronRight,
-  DropIcon,
   PinIcon,
   PlusIcon,
   ScanIcon,
   SearchIcon,
-  SproutIcon,
 } from '@/components/icons';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { LivePill, SunsetPanel } from '@/components/SunsetPanel';
 import { WeatherCard } from '@/components/WeatherCard';
 import { ZoneCard } from '@/components/ZoneCard';
 import { getUser } from '@/lib/auth';
@@ -32,7 +29,7 @@ import { canManageFarm } from '@/lib/farms';
 import { DATE_LOCALE, useLanguage, useT } from '@/lib/i18n';
 import { syncNow } from '@/lib/sync';
 import { refreshWeather } from '@/lib/weather';
-import { byAttention, moistureFromPercent, toneFor, type Status } from '@/lib/zones';
+import { byAttention, toneFor, type Status } from '@/lib/zones';
 import { colors, fonts } from '@/theme';
 
 type Filter = 'all' | Exclude<Status, 'ok'>;
@@ -84,14 +81,6 @@ export default function Home() {
     year: 'numeric',
   });
 
-  // The zone whose sensor reported most recently drives the moisture card.
-  const sensorZone = zones
-    .filter((z) => z.reading)
-    .sort((a, b) => b.reading!.readAt.localeCompare(a.reading!.readAt))[0];
-  const reading = sensorZone?.reading;
-  const level = reading ? moistureFromPercent(reading.percent) : null;
-  const clock = (iso: string) =>
-    new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -166,25 +155,6 @@ export default function Home() {
 
         <WeatherCard date={today} />
 
-        {/* Moisture card: only when a sensor has reported */}
-        {reading && level && (
-          <View style={styles.moistureWrap}>
-            <SunsetPanel
-              date={today}
-              big={`${Math.round(reading.percent)}%`}
-              statusIcon={<DropIcon size={16} color="#F3D27A" />}
-              statusText={t.moistureLabel[level]}
-              footerIcon={<SproutIcon size={16} color={colors.white} />}
-              footerText={`${t.soilMoisture} · ${sensorZone!.code}`}
-              footerRight={
-                <LivePill
-                  tone={reading.sample ? 'sample' : 'live'}
-                  text={reading.sample ? t.sampleData : `${t.sensor} · ${clock(reading.readAt)}`}
-                />
-              }
-            />
-          </View>
-        )}
 
         {/* Filters */}
         <ScrollView
@@ -344,7 +314,6 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: colors.white,
   },
-  moistureWrap: { marginTop: 16 },
   filters: { gap: 12, paddingHorizontal: 18, paddingVertical: 22 },
   chip: {
     flexDirection: 'row',
