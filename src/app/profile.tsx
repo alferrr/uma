@@ -12,9 +12,7 @@ import {
   DropIcon,
   GlobeIcon,
   LogOutIcon,
-  MinusIcon,
   PinIcon,
-  PlusIcon,
   SyncIcon,
 } from '@/components/icons';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -186,59 +184,53 @@ export default function Profile() {
         </View>
       </View>
 
-      <Text style={styles.section}>{t.demoTitle}</Text>
-      <View style={styles.card}>
-        <View style={styles.nav}>
-          <DropIcon size={22} color={colors.green} />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.navLabel}>{t.demoSensor}</Text>
-            <Text style={styles.hint}>{t.demoSensorHint}</Text>
-          </View>
-          <Switch
-            value={demo}
-            onValueChange={(on) => {
-              setDemoSensor(on);
-              setDemo(on);
-            }}
-            trackColor={{ true: colors.green }}
-            accessibilityLabel={t.demoSensor}
-          />
-        </View>
-        {demo && canSetLevel && (
-          <View style={[styles.nav, styles.levelRow]}>
-            {/* English only: a pitch tool for one account, not a worker-facing setting. */}
-            <View style={{ flex: 1 }}>
-              <Text style={styles.navLabel}>Demo level</Text>
-              <Text style={styles.hint}>
-                {level === null ? 'Auto: dries a little each reading' : 'Next reading uses this'}
-              </Text>
+      {/* The sensor simulator: only the demo account sees it, so evaluators never do. */}
+      {canSetLevel && (
+        <>
+          <Text style={styles.section}>{t.demoTitle}</Text>
+          <View style={styles.card}>
+            <View style={styles.nav}>
+              <DropIcon size={22} color={colors.green} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.navLabel}>{t.demoSensor}</Text>
+                <Text style={styles.hint}>{t.demoSensorHint}</Text>
+              </View>
+              <Switch
+                value={demo}
+                onValueChange={(on) => {
+                  setDemoSensor(on);
+                  setDemo(on);
+                }}
+                trackColor={{ true: colors.green }}
+                accessibilityLabel={t.demoSensor}
+              />
             </View>
-            <Pressable
-              onPress={() => changeLevel((level ?? 50) - 5)}
-              accessibilityRole="button"
-              accessibilityLabel="Lower demo level"
-              style={({ pressed }) => [styles.levelBtn, pressed && { opacity: 0.7 }]}
-            >
-              <MinusIcon size={18} color={colors.text} />
-            </Pressable>
-            <Pressable
-              onPress={() => changeLevel(null)}
-              accessibilityRole="button"
-              accessibilityLabel="Reset demo level to auto"
-            >
-              <Text style={styles.levelValue}>{level === null ? 'Auto' : `${level}%`}</Text>
-            </Pressable>
-            <Pressable
-              onPress={() => changeLevel((level ?? 50) + 5)}
-              accessibilityRole="button"
-              accessibilityLabel="Raise demo level"
-              style={({ pressed }) => [styles.levelBtn, pressed && { opacity: 0.7 }]}
-            >
-              <PlusIcon size={18} color={colors.text} />
-            </Pressable>
+            {demo && (
+              <View style={styles.levelRow}>
+                {/* English only: a pitch tool for one account, not a worker-facing setting. */}
+                <View style={styles.levelHead}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.navLabel}>Moisture level</Text>
+                    <Text style={styles.hint}>
+                      {level === null
+                        ? 'Auto: dries a little each reading. Drag to set.'
+                        : 'The next sensor reading uses this. Tap the number for auto.'}
+                    </Text>
+                  </View>
+                  <Pressable
+                    onPress={() => changeLevel(null)}
+                    accessibilityRole="button"
+                    accessibilityLabel="Reset moisture level to auto"
+                  >
+                    <Text style={styles.levelValue}>{level === null ? 'Auto' : `${level}%`}</Text>
+                  </Pressable>
+                </View>
+                <LevelSlider value={level ?? 50} onChange={changeLevel} />
+              </View>
+            )}
           </View>
-        )}
-      </View>
+        </>
+      )}
 
       <Pressable
         onPress={logOut}
@@ -298,6 +290,40 @@ function NavRow({
       </Text>
       <ChevronRight size={16} color={colors.muted} />
     </Pressable>
+  );
+}
+
+/** A plain 0-100 slider; no slider package, so no native rebuild is needed. */
+function LevelSlider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  const [width, setWidth] = useState(0);
+  const pick = (x: number) => {
+    if (width) onChange(Math.round(Math.min(100, Math.max(0, (x / width) * 100))));
+  };
+  return (
+    <View
+      style={styles.sliderTouch}
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+      onStartShouldSetResponder={() => true}
+      onMoveShouldSetResponder={() => true}
+      onResponderTerminationRequest={() => false}
+      onResponderGrant={(e) => pick(e.nativeEvent.locationX)}
+      onResponderMove={(e) => pick(e.nativeEvent.locationX)}
+      accessible
+      accessibilityRole="adjustable"
+      accessibilityLabel="Moisture level"
+      accessibilityValue={{ min: 0, max: 100, now: value }}
+      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+      onAccessibilityAction={(e) =>
+        onChange(
+          Math.min(100, Math.max(0, value + (e.nativeEvent.actionName === 'increment' ? 5 : -5))),
+        )
+      }
+    >
+      {/* Children ignore touches so locationX is always measured on the track. */}
+      <View style={styles.sliderTrack} pointerEvents="none" />
+      <View style={[styles.sliderFill, { width: `${value}%` }]} pointerEvents="none" />
+      <View style={[styles.sliderThumb, { left: `${value}%` }]} pointerEvents="none" />
+    </View>
   );
 }
 
@@ -362,21 +388,39 @@ const styles = StyleSheet.create({
   },
   navLabel: { flex: 1, fontFamily: fonts.medium, fontSize: 16, color: colors.text },
   hint: { marginTop: 2, fontFamily: fonts.regular, fontSize: 13, color: colors.muted },
-  levelRow: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#DADAD4' },
-  levelBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
+  levelRow: {
+    gap: 14,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#DADAD4',
   },
+  levelHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   levelValue: {
     minWidth: 52,
-    textAlign: 'center',
+    textAlign: 'right',
     fontFamily: fonts.medium,
     fontSize: 17,
     color: colors.green,
+  },
+  sliderTouch: { height: 36, justifyContent: 'center' },
+  sliderTrack: { height: 6, borderRadius: 3, backgroundColor: colors.surface },
+  sliderFill: {
+    position: 'absolute',
+    left: 0,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.green,
+  },
+  sliderThumb: {
+    position: 'absolute',
+    width: 26,
+    height: 26,
+    marginLeft: -13,
+    borderRadius: 13,
+    backgroundColor: colors.white,
+    borderWidth: 2,
+    borderColor: colors.green,
   },
   navValue: { maxWidth: '45%', fontFamily: fonts.regular, fontSize: 14, color: colors.muted },
   syncRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, paddingLeft: 18 },
