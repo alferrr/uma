@@ -303,22 +303,31 @@ export function replaceMembers(rows: MemberRow[]) {
   emit();
 }
 
+const insertReading = (r: ReadingRow) =>
+  db.runSync(
+    'INSERT OR REPLACE INTO reading (id, zone_id, percent, read_at, sample) VALUES (?, ?, ?, ?, ?)',
+    r.id,
+    r.zone_id,
+    r.percent,
+    r.read_at,
+    r.sample ? 1 : 0,
+  );
+
 /** Replace the local copy of recent sensor readings after a download. */
 export function replaceReadings(rows: ReadingRow[]) {
   db.withTransactionSync(() => {
     db.runSync('DELETE FROM reading');
-    for (const r of rows) {
-      db.runSync(
-        'INSERT OR REPLACE INTO reading (id, zone_id, percent, read_at, sample) VALUES (?, ?, ?, ?, ?)',
-        r.id,
-        r.zone_id,
-        r.percent,
-        r.read_at,
-        r.sample ? 1 : 0,
-      );
-    }
+    rows.forEach(insertReading);
   });
   emit();
+}
+
+/** A live reading from the Bluetooth sensor. The phone stamps the time: the sensor has no clock. */
+export function addReading(zoneId: string, percent: number): ReadingRow {
+  const row = { id: newId(), zone_id: zoneId, percent, read_at: new Date().toISOString(), sample: 0 };
+  insertReading(row);
+  emit();
+  return row;
 }
 
 const toReading = (r: ReadingRow): SensorReading => ({
