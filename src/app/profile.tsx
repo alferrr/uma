@@ -12,13 +12,15 @@ import {
   DropIcon,
   GlobeIcon,
   LogOutIcon,
+  MinusIcon,
   PinIcon,
+  PlusIcon,
   SyncIcon,
 } from '@/components/icons';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { TextField } from '@/components/TextField';
 import { getUser, signOut, updateName } from '@/lib/auth';
-import { isDemoSensor, setDemoSensor } from '@/lib/ble';
+import { getDemoLevel, isDemoSensor, setDemoLevel, setDemoSensor } from '@/lib/ble';
 import { useCurrentFarm, useFarms, useUnsyncedCount } from '@/lib/db';
 import { useLanguage, useT } from '@/lib/i18n';
 import { syncNow } from '@/lib/sync';
@@ -37,6 +39,9 @@ function initials(name: string) {
   );
 }
 
+// Only this account sees the live demo level control (for pitches), so testers can't stumble on it.
+const DEMO_LEVEL_EMAIL = 'alfzmercado240@gmail.com';
+
 /** Profile and settings: account, language, farms, sync and sign out. */
 export default function Profile() {
   const t = useT();
@@ -52,6 +57,12 @@ export default function Profile() {
   const [syncing, setSyncing] = useState(false);
   const [syncFailed, setSyncFailed] = useState(false);
   const [demo, setDemo] = useState(isDemoSensor);
+  const [level, setLevel] = useState(getDemoLevel);
+  const canSetLevel = user?.contact.toLowerCase() === DEMO_LEVEL_EMAIL;
+  function changeLevel(next: number | null) {
+    setDemoLevel(next);
+    setLevel(getDemoLevel());
+  }
 
   const changed = name.trim() !== (user?.name ?? '');
 
@@ -193,6 +204,40 @@ export default function Profile() {
             accessibilityLabel={t.demoSensor}
           />
         </View>
+        {demo && canSetLevel && (
+          <View style={[styles.nav, styles.levelRow]}>
+            {/* English only: a pitch tool for one account, not a worker-facing setting. */}
+            <View style={{ flex: 1 }}>
+              <Text style={styles.navLabel}>Demo level</Text>
+              <Text style={styles.hint}>
+                {level === null ? 'Auto: dries a little each reading' : 'Next reading uses this'}
+              </Text>
+            </View>
+            <Pressable
+              onPress={() => changeLevel((level ?? 50) - 5)}
+              accessibilityRole="button"
+              accessibilityLabel="Lower demo level"
+              style={({ pressed }) => [styles.levelBtn, pressed && { opacity: 0.7 }]}
+            >
+              <MinusIcon size={18} color={colors.text} />
+            </Pressable>
+            <Pressable
+              onPress={() => changeLevel(null)}
+              accessibilityRole="button"
+              accessibilityLabel="Reset demo level to auto"
+            >
+              <Text style={styles.levelValue}>{level === null ? 'Auto' : `${level}%`}</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => changeLevel((level ?? 50) + 5)}
+              accessibilityRole="button"
+              accessibilityLabel="Raise demo level"
+              style={({ pressed }) => [styles.levelBtn, pressed && { opacity: 0.7 }]}
+            >
+              <PlusIcon size={18} color={colors.text} />
+            </Pressable>
+          </View>
+        )}
       </View>
 
       <Pressable
@@ -317,6 +362,22 @@ const styles = StyleSheet.create({
   },
   navLabel: { flex: 1, fontFamily: fonts.medium, fontSize: 16, color: colors.text },
   hint: { marginTop: 2, fontFamily: fonts.regular, fontSize: 13, color: colors.muted },
+  levelRow: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#DADAD4' },
+  levelBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  levelValue: {
+    minWidth: 52,
+    textAlign: 'center',
+    fontFamily: fonts.medium,
+    fontSize: 17,
+    color: colors.green,
+  },
   navValue: { maxWidth: '45%', fontFamily: fonts.regular, fontSize: 14, color: colors.muted },
   syncRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, paddingLeft: 18 },
   syncText: { flex: 1, fontFamily: fonts.regular, fontSize: 15, color: colors.text },

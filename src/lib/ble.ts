@@ -32,6 +32,17 @@ const DEMO_KEY = 'uma.demoSensor';
 export const isDemoSensor = () => localStorage.getItem(DEMO_KEY) === '1';
 export const setDemoSensor = (on: boolean) => localStorage.setItem(DEMO_KEY, on ? '1' : '0');
 
+const DEMO_LEVEL_KEY = 'uma.demoLevel';
+/** A fixed percent for demo readings, set from Profile; null means the usual drying-out values. */
+export function getDemoLevel(): number | null {
+  const v = localStorage.getItem(DEMO_LEVEL_KEY);
+  return v === null ? null : Number(v);
+}
+export const setDemoLevel = (percent: number | null) =>
+  percent === null
+    ? localStorage.removeItem(DEMO_LEVEL_KEY)
+    : localStorage.setItem(DEMO_LEVEL_KEY, String(Math.min(100, Math.max(0, percent))));
+
 /**
  * One fake reading after a 2.5-4 s wait, like a real sensor answering. Each is
  * lower than the zone's last one. Saved on the phone only, never uploaded.
@@ -41,7 +52,7 @@ function startDemo(zoneId: string, onState: (s: SensorState) => void) {
   const timer = setTimeout(() => {
     const key = `uma.demoLast.${zoneId}`;
     const last = localStorage.getItem(key);
-    const percent = nextDemoPercent(last === null ? null : Number(last));
+    const percent = getDemoLevel() ?? nextDemoPercent(last === null ? null : Number(last));
     localStorage.setItem(key, String(percent));
     addReading(zoneId, percent, true);
     onState('read');
