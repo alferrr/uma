@@ -1,8 +1,8 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { GreenStripes } from '@/components/art';
 import { AuthLayout } from '@/components/AuthLayout';
@@ -18,7 +18,7 @@ import {
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { TextField } from '@/components/TextField';
 import { getUser, signOut, updateName } from '@/lib/auth';
-import { getDemoLevel, isDemoSensor, setDemoLevel, setDemoSensor } from '@/lib/ble';
+import { fetchDemoLevel, saveDemoLevel } from '@/lib/ble';
 import { useCurrentFarm, useFarms, useUnsyncedCount } from '@/lib/db';
 import { useLanguage, useT } from '@/lib/i18n';
 import { syncNow } from '@/lib/sync';
@@ -54,12 +54,17 @@ export default function Profile() {
   const [savingName, setSavingName] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [syncFailed, setSyncFailed] = useState(false);
-  const [demo, setDemo] = useState(isDemoSensor);
-  const [level, setLevel] = useState(getDemoLevel);
+  // The shared simulator level in the database: null is off, undefined is still loading.
+  const [level, setLevel] = useState<number | null>();
   const canSetLevel = user?.contact.toLowerCase() === DEMO_LEVEL_EMAIL;
-  function changeLevel(next: number | null) {
-    setDemoLevel(next);
-    setLevel(getDemoLevel());
+  useEffect(() => {
+    if (canSetLevel) fetchDemoLevel().then(setLevel);
+  }, [canSetLevel]);
+  async function saveLevel(next: number | null) {
+    setLevel(next);
+    if (await saveDemoLevel(next)) return;
+    Alert.alert('Could not save the demo level. Check the connection and try again.');
+    fetchDemoLevel().then(setLevel);
   }
 
   const changed = name.trim() !== (user?.name ?? '');
@@ -192,40 +197,32 @@ export default function Profile() {
             <View style={styles.nav}>
               <DropIcon size={22} color={colors.green} />
               <View style={{ flex: 1 }}>
-                <Text style={styles.navLabel}>{t.demoSensor}</Text>
-                <Text style={styles.hint}>{t.demoSensorHint}</Text>
+                {/* English only: a pitch tool for one account, not a worker-facing setting. */}
+                <Text style={styles.navLabel}>Simulate sensor</Text>
+                <Text style={styles.hint}>
+                  For every phone. Their sensor button reads the level below, no ESP32 needed.
+                </Text>
               </View>
               <Switch
-                value={demo}
-                onValueChange={(on) => {
-                  setDemoSensor(on);
-                  setDemo(on);
-                }}
+                value={level != null}
+                disabled={level === undefined}
+                onValueChange={(on) => saveLevel(on ? 50 : null)}
                 trackColor={{ true: colors.green }}
-                accessibilityLabel={t.demoSensor}
+                accessibilityLabel="Simulate sensor"
               />
             </View>
-            {demo && (
+            {level != null && (
               <View style={styles.levelRow}>
-                {/* English only: a pitch tool for one account, not a worker-facing setting. */}
                 <View style={styles.levelHead}>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.navLabel}>Moisture level</Text>
                     <Text style={styles.hint}>
-                      {level === null
-                        ? 'Auto: dries a little each reading. Drag to set.'
-                        : 'The next sensor reading uses this. Tap the number for auto.'}
+                      Saved when you let go. The next reading uses it.
                     </Text>
                   </View>
-                  <Pressable
-                    onPress={() => changeLevel(null)}
-                    accessibilityRole="button"
-                    accessibilityLabel="Reset moisture level to auto"
-                  >
-                    <Text style={styles.levelValue}>{level === null ? 'Auto' : `${level}%`}</Text>
-                  </Pressable>
+                  <Text style={styles.levelValue}>{level}%</Text>
                 </View>
-                <LevelSlider value={level ?? 50} onChange={changeLevel} />
+                <LevelSlider value={level} onChange={setLevel} onDone={saveLevel} />
               </View>
             )}
           </View>
@@ -294,10 +291,24 @@ function NavRow({
 }
 
 /** A plain 0-100 slider; no slider package, so no native rebuild is needed. */
-function LevelSlider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+function LevelSlider({
+  value,
+  onChange,
+  onDone,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+  onDone: (v: number) => void;
+}) {
   const [width, setWidth] = useState(0);
-  const pick = (x: number) => {
-    if (width) onChange(Math.round(Math.min(100, Math.max(0, (x / width) * 100))));
+  const last = useRef(value); // the value under the finger, for saving on release
+
+  // locationX is measured on whatever is under the finger, so track pageX from the touch-down point.
+  const left = useRef(0);
+  const pick = (pageX: number) => {
+    if (!width) return;
+    last.current = Math.round(Math.min(100, Math.max(0, ((pageX - left.current) / width) * 100)));
+    onChange(last.current);
   };
   return (
     <View
@@ -306,20 +317,24 @@ function LevelSlider({ value, onChange }: { value: number; onChange: (v: number)
       onStartShouldSetResponder={() => true}
       onMoveShouldSetResponder={() => true}
       onResponderTerminationRequest={() => false}
-      onResponderGrant={(e) => pick(e.nativeEvent.locationX)}
-      onResponderMove={(e) => pick(e.nativeEvent.locationX)}
+      onResponderGrant={(e) => {
+        left.current = e.nativeEvent.pageX - e.nativeEvent.locationX;
+        pick(e.nativeEvent.pageX);
+      }}
+      onResponderMove={(e) => pick(e.nativeEvent.pageX)}
+      onResponderRelease={() => onDone(last.current)}
+      onResponderTerminate={() => onDone(last.current)}
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel="Moisture level"
       accessibilityValue={{ min: 0, max: 100, now: value }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) =>
-        onChange(
+        onDone(
           Math.min(100, Math.max(0, value + (e.nativeEvent.actionName === 'increment' ? 5 : -5))),
         )
       }
     >
-      {/* Children ignore touches so locationX is always measured on the track. */}
       <View style={styles.sliderTrack} pointerEvents="none" />
       <View style={[styles.sliderFill, { width: `${value}%` }]} pointerEvents="none" />
       <View style={[styles.sliderThumb, { left: `${value}%` }]} pointerEvents="none" />
